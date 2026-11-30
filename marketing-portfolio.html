@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALIOU DIALLO — Editorial Creative &amp; Marketing Portfolio</title>
+
+  <!-- Google Fonts: Fraunces (display editorial serif), Cinzel Decorative (stamps/drop caps), Plus Jakarta Sans (body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Plain-English CSS Variables: Warm editorial magazine palette (zero pure black) */
+    :root {
+      --cream: #FBF6EA;         /* Warm antique cream primary surface */
+      --butter: #F6E7A8;        /* Soft buttery yellow secondary surface & accent */
+      --wine: #6B1628;          /* Deep wine burgundy primary contrast & display accent */
+      --wine-deep: #4A0E1B;     /* Deeper wine shadow for strong legibility */
+      --espresso: #2A1810;      /* Roasted espresso brown ink & borders (replaces black) */
+      --dusty-pink: #D88C9A;    /* Dusty pink accent & desktop cursor dot */
+      --parchment: #FFFDF7;     /* Crisp archival sheet highlight */
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-roman: 'Cinzel Decorative', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--butter);
+      color: var(--espresso);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle archival paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.045;
+      background-image: radial-gradient(var(--espresso) 0.65px, transparent 0.65px);
+      background-size: 16px 16px;
+    }
+
+    /* Custom Dusty-Pink Dot Cursor on desktop pointer devices */
+    .pink-cursor {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button {
+        cursor: none;
+      }
+
+      .pink-cursor {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background-color: var(--dusty-pink);
+        border: 2px solid var(--wine);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        transition: width 180ms ease, height 180ms ease, background-color 180ms ease, border-color 180ms ease;
+        mix-blend-mode: normal;
+      }
+
+      .pink-cursor.is-active {
+        width: 34px;
+        height: 34px;
+        background-color: rgba(216, 140, 154, 0.35);
+        border-color: var(--wine);
+      }
+    }
+
+    /* Masthead Top Bar inspired by independent print magazines */
+    .masthead {
+      background-color: var(--butter);
+      border-bottom: 2px solid var(--espresso);
+      padding: 20px 28px 32px;
+      position: relative;
+    }
+
+    .masthead-top {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px 1fr 120px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .mag-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mag-nav a {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      text-decoration: none;
+      padding: 2px 0;
+      display: inline-block;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .mag-nav a:hover {
+      color: var(--wine);
+      transform: translateX(4px);
+    }
+
+    .masthead-center {
+      text-align: center;
+    }
+
+    .issue-kicker {
+      font-family: var(--font-roman);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 6px;
+      display: inline-block;
+      border-bottom: 1px solid var(--espresso);
+      padding-bottom: 3px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5.4vw, 4.75rem);
+      line-height: 0.96;
+      color: var(--wine);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .masthead-sub {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--espresso);
+      max-width: 58ch;
+      margin-inline: auto;
+    }
+
+    .masthead-badge {
+      justify-self: end;
+      background-color: var(--butter);
+      border: 2px solid var(--espresso);
+      color: var(--espresso);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 8px 14px;
+      text-decoration: none;
+      line-height: 1;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .masthead-badge:hover {
+      background-color: var(--wine);
+      color: var(--cream);
+      border-color: var(--wine);
+    }
+
+    /* Editorial Collage Hero Band */
+    .collage-hero {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px 28px 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .collage-panel {
+      background-color: var(--cream);
+      border: 2px solid var(--espresso);
+      padding: 20px;
+      transition: transform 240ms ease, box-shadow 240ms ease;
+    }
+
+    .collage-panel:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 0 var(--wine);
+    }
+
+    .collage-panel.wine-block {
+      background-color: var(--wine);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+
+    .collage-panel.wine-block:hover {
+      box-shadow: 8px 8px 0 var(--espresso);
+    }
+
+    .panel-tag {
+      font-family: var(--font-roman);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .wine-block .panel-tag {
+      color: var(--dusty-pink);
+    }
+
+    .collage-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4.2vw, 3.6rem);
+      line-height: 0.98;
+      margin-bottom: 12px;
+    }
+
+    .cta-strip {
+      display: inline-block;
+      margin-top: 14px;
+      background-color: var(--parchment);
+      border: 2px solid var(--espresso);
+      color: var(--espresso);
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .cta-strip:hover {
+      background-color: var(--wine);
+      color: var(--cream);
+    }
+
+    .editorial-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 2px solid var(--espresso);
+      display: block;
+      margin-bottom: 12px;
+      filter: sepia(16%) contrast(1.04);
+      transition: transform 350ms ease, filter 250ms ease;
+    }
+
+    .collage-panel:hover .editorial-photo-frame {
+      transform: scale(1.015);
+      filter: sepia(8%) contrast(1.08);
+    }
+
+    /* Alternating Section Bands */
+    .band-cream {
+      background-color: var(--cream);
+      border-top: 2px solid var(--espresso);
+      border-bottom: 2px solid var(--espresso);
+      padding: 64px 28px;
+    }
+
+    .band-butter {
+      background-color: var(--butter);
+      padding: 64px 28px;
+    }
+
+    .band-wine {
+      background-color: var(--wine);
+      color: var(--cream);
+      border-top: 2px solid var(--espresso);
+      border-bottom: 2px solid var(--espresso);
+      padding: 64px 28px;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      border-bottom: 2px solid var(--espresso);
+      padding-bottom: 14px;
+      margin-bottom: 36px;
+    }
+
+    .band-wine .section-header {
+      border-bottom-color: var(--dusty-pink);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 3rem);
+      line-height: 1.05;
+      color: var(--wine);
+    }
+
+    .band-wine .section-title {
+      color: var(--butter);
+    }
+
+    .section-kicker {
+      font-family: var(--font-roman);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--espresso);
+    }
+
+    .band-wine .section-kicker {
+      color: var(--dusty-pink);
+    }
+
+    /* Feature Spread inspired by two-page fashion magazine layout */
+    .feature-spread {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .spread-pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--parchment);
+      border: 2px solid var(--espresso);
+      box-shadow: 10px 10px 0 rgba(42, 24, 16, 0.25);
+    }
+
+    .spread-left {
+      padding: 28px;
+      border-right: 1px solid rgba(42, 24, 16, 0.25);
+    }
+
+    .spread-right {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: var(--font-roman);
+      font-size: 2.6rem;
+      line-height: 0.85;
+      padding-right: 8px;
+      padding-top: 4px;
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    .spread-portrait {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border: 1.5px solid var(--espresso);
+    }
+
+    .vertical-stamp {
+      writing-mode: vertical-rl;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.8rem;
+      letter-spacing: 0.12em;
+      color: var(--wine);
+      text-transform: uppercase;
+    }
+
+    /* 4-Project Showcase Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background-color: var(--cream);
+      border: 2px solid var(--espresso);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 0 var(--wine);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine);
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.15;
+      color: var(--espresso);
+      margin-top: 6px;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--espresso);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(42, 24, 16, 0.3);
+    }
+
+    .pill-link {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1.5px solid var(--espresso);
+      background-color: var(--butter);
+      color: var(--espresso);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .pill-link:hover {
+      background-color: var(--wine);
+      color: var(--cream);
+      border-color: var(--wine);
+    }
+
+    /* Filter Bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: 1.5px solid var(--dusty-pink);
+      background: transparent;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .filter-btn.is-selected,
+    .filter-btn:hover {
+      background-color: var(--butter);
+      color: var(--espresso);
+      border-color: var(--butter);
+    }
+
+    /* Scroll reveal states */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 550ms ease, transform 550ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .pink-cursor {
+        display: none !important;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .masthead-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .mag-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+      .masthead-badge {
+        justify-self: center;
+      }
+      .collage-hero,
+      .feature-spread,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .spread-pages {
+        grid-template-columns: 1fr;
+      }
+      .spread-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(42, 24, 16, 0.25);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Dusty-Pink Dot Cursor (Desktop Pointer Only) -->
+  <div class="pink-cursor" id="pinkCursor" aria-hidden="true"></div>
+
+  <!-- Independent Magazine Masthead -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <ul class="mag-nav" aria-label="Magazine Sections">
+        <li><a href="#featured-spread">Issue Lead</a></li>
+        <li><a href="#selected-work">Case Studies</a></li>
+        <li><a href="#archive-index">Archive</a></li>
+        <li><a href="index.html">Course Index</a></li>
+      </ul>
+
+      <div class="masthead-center">
+        <span class="issue-kicker">Aliou Diallo · Issue No. 01 · Creative &amp; Marketing</span>
+        <h1 class="masthead-title">Editorial &amp; Brand Archive</h1>
+        <p class="masthead-sub">
+          Campaign direction, social growth storytelling, and interactive AI experiments framed like an independent culture &amp; fashion publication.
+        </p>
+      </div>
+
+      <a class="masthead-badge" href="#selected-work" title="Jump to Selected Work">&gt;&gt;</a>
+    </div>
+  </header>
+
+  <!-- Collage Hero Band -->
+  <section class="collage-hero" aria-label="Editorial Highlights">
+    <article class="collage-panel reveal">
+      <span class="panel-tag">Creative Direction + Growth</span>
+      <h2 class="collage-headline">Culture-led campaigns that hold attention.</h2>
+      <p>
+        Blending 1970s editorial warmth, digital storytelling, and practical social marketing across fashion, filmic moodboards, and generative tools.
+      </p>
+      <a class="cta-strip" href="#selected-work">Explore Selected Work</a>
+    </article>
+
+    <article class="collage-panel wine-block reveal">
+      <span class="panel-tag">Lead Story · Free People</span>
+      <img
+        class="editorial-photo-frame"
+        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80"
+        alt="Editorial fashion lookbook mood with warm vintage lighting"
+      >
+      <h2 class="collage-headline" style="color: var(--butter);">California Dreamin’ ’69</h2>
+      <p style="color: var(--cream);">
+        Seasonal campaign narrative, NYC visual mockups, and an interactive lookbook experience.
+      </p>
+    </article>
+
+    <article class="collage-panel reveal">
+      <span class="panel-tag">Format &amp; Voice</span>
+      <p class="dropcap">
+        Built on warm antique cream, soft butter yellow, deep wine burgundy, and roasted espresso ink—pairing Fraunces headlines with Cinzel Decorative accents and Plus Jakarta Sans copy.
+      </p>
+      <a class="cta-strip" href="style-guide.html">View Style Guide</a>
+    </article>
+  </section>
+
+  <!-- Featured Spread Band -->
+  <section id="featured-spread" class="band-cream">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Featured Spread: Free People — Summer of Love</h2>
+        <span class="section-kicker">Campaign Concept &amp; Interactive Launch</span>
+      </div>
+
+      <div class="feature-spread reveal">
+        <div class="spread-pages">
+          <div class="spread-left">
+            <span class="panel-tag">Brief &amp; Creative Angle</span>
+            <p class="dropcap">
+              Translating late-1960s and 1970s counterculture warmth into a contemporary editorial campaign that pairs tactile styling with interactive discovery.
+            </p>
+            <p style="margin-top: 12px; font-size: 0.92rem;">
+              Connected across campaign mockups, ad concepts, and a launch page so audiences can explore both mood and interactivity in one cohesive thread.
+            </p>
+          </div>
+          <div class="spread-right">
+            <div>
+              <img
+                class="spread-portrait"
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+                alt="Editorial portrait framing campaign styling"
+              >
+            </div>
+            <div class="vertical-stamp" aria-hidden="true">DREAMIN’</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="panel-tag">Campaign Touchpoints</span>
+          <h3 style="font-family: var(--font-display); font-size: 1.85rem; line-height: 1.1; color: var(--wine); margin-bottom: 12px;">
+            From Moodboard to Interactive Launch
+          </h3>
+          <p style="margin-bottom: 18px;">
+            Jump directly into the interactive launch page, print/digital campaign mockups, or digital ad concepts built during coursework.
+          </p>
+          <div class="card-actions">
+            <a class="pill-link" href="campaign-launch.html">Open Launch Site</a>
+            <a class="pill-link" href="campaign-mockups.html">Campaign Mockups</a>
+            <a class="pill-link" href="creative-director-pt5.html">Digital Ads</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Project Marketing & Creative Portfolio Grid -->
+  <section id="selected-work" class="band-butter">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Four Core Portfolio Features</h2>
+        <span class="section-kicker">Brand · Social Growth · Storytelling · Editorial</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div>
+            <div class="project-meta">
+              <span>01 · Campaign &amp; Art Direction</span>
+              <span>Free People</span>
+            </div>
+            <h3>“California Dreamin’ / Summer of Love 1969”</h3>
+            <p style="margin-top: 10px;">
+              Nostalgic seasonal campaign direction combining editorial mood, NYC-inspired touchpoints, and an interactive launch experience.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a class="pill-link" href="campaign-launch.html">Launch Experience</a>
+            <a class="pill-link" href="dynamic-hero-studio.html">Hero Studio</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div>
+            <div class="project-meta">
+              <span>02 · Social &amp; Short-Form Growth</span>
+              <span>Fashion-Tech</span>
+            </div>
+            <h3>Short-Form Video &amp; Instagram / TikTok Strategy</h3>
+            <p style="margin-top: 10px;">
+              Hands-on content production and social growth approach focused on hooks, repeatable formats, and audience connection for an early-stage fashion-tech startup.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a class="pill-link" href="prompt-builder.html">Prompt &amp; Concept Workflow</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div>
+            <div class="project-meta">
+              <span>03 · Concept &amp; Visual Storytelling</span>
+              <span>SSEP Mission Patch</span>
+            </div>
+            <h3>“The Prism of Discovery” Mission Patch</h3>
+            <p style="margin-top: 10px;">
+              Translating space mission themes and an artist statement into symbolic emblem design and a custom browser-based patch generator.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a class="pill-link" href="ssep-mission-patch-tool-1.html">Open Patch Tool</a>
+            <a class="pill-link" href="poster-generator.html">Poster Generator</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div>
+            <div class="project-meta">
+              <span>04 · Editorial &amp; Cultural Layout</span>
+              <span>Print Spread</span>
+            </div>
+            <h3>The Origin of Tarot Magazine Spread</h3>
+            <p style="margin-top: 10px;">
+              Editorial layout and cultural storytelling exploring the history and symbolism of tarot through structured magazine pacing and visual hierarchy.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a class="pill-link" href="#archive-index">Browse Related Work</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Archive & Companion Links -->
+  <section id="archive-index" class="band-wine">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Companion Files &amp; Course Archive</h2>
+        <span class="section-kicker">Filter by Discipline</span>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter archive items">
+        <button class="filter-btn is-selected" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="campaign" type="button">Campaigns</button>
+        <button class="filter-btn" data-filter="tools" type="button">AI Tools &amp; Systems</button>
+      </div>
+
+      <div class="projects-grid" id="filterGrid">
+        <article class="project-card reveal" data-category="campaign">
+          <div>
+            <div class="project-meta"><span>Campaign</span><span>campaign-launch.html</span></div>
+            <h3>Campaign Launch Page</h3>
+            <p style="margin-top: 8px;">Interactive launch showcase for the Free People Summer of Love direction.</p>
+          </div>
+          <div class="card-actions"><a class="pill-link" href="campaign-launch.html">Open File</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="campaign">
+          <div>
+            <div class="project-meta"><span>Campaign</span><span>campaign-mockups.html</span></div>
+            <h3>Print &amp; Digital Mockups</h3>
+            <p style="margin-top: 8px;">Visual mockups testing campaign placement across print and digital surfaces.</p>
+          </div>
+          <div class="card-actions"><a class="pill-link" href="campaign-mockups.html">Open File</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="tools">
+          <div>
+            <div class="project-meta"><span>AI Tool</span><span>ssep-mission-patch-tool-1.html</span></div>
+            <h3>SSEP Mission Patch Generator</h3>
+            <p style="margin-top: 8px;">Interactive mission patch generator built for “The Prism of Discovery.”</p>
+          </div>
+          <div class="card-actions"><a class="pill-link" href="ssep-mission-patch-tool-1.html">Open Tool</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="tools">
+          <div>
+            <div class="project-meta"><span>AI Tool</span><span>poster-generator.html</span></div>
+            <h3>Parametric Poster Generator</h3>
+            <p style="margin-top: 8px;">Generative poster tool combining geometric borders and graphic motifs.</p>
+          </div>
+          <div class="card-actions"><a class="pill-link" href="poster-generator.html">Open Tool</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* Plain-English JavaScript: Custom Dusty-Pink Dot Cursor, Scroll Reveals & Category Filter */
+    (function () {
+      const cursor = document.getElementById('pinkCursor');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // Enable custom pink dot cursor on non-touch desktop pointer devices
+      if (cursor && isFinePointer && !prefersReducedMotion) {
+        document.body.classList.add('has-custom-cursor');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let currentX = mouseX;
+        let currentY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        }, { passive: true });
+
+        const interactiveTargets = document.querySelectorAll('a, button');
+        interactiveTargets.forEach((el) => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('is-active'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
+        });
+
+        function followCursor() {
+          currentX += (mouseX - currentX) * 0.22;
+          currentY += (mouseY - currentY) * 0.22;
+          cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(followCursor);
+        }
+        followCursor();
+      }
+
+      // Reveal sections and cards smoothly as they enter the viewport
+      const revealEls = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      // Filter companion cards by category
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const filterCards = document.querySelectorAll('#filterGrid [data-category]');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+
+          filterCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            card.style.display = (selected === 'all' || selected === cat) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
