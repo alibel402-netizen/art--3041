@@ -130,6 +130,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
+      margin-bottom: 48px;
     }
 
     /* Grid Link Cards: 2px Dark Pink border with 200ms color-inversion hover transition */
@@ -154,6 +155,25 @@
       color: var(--bg-black);
       box-shadow: 0 0 16px rgba(194, 58, 128, 0.4);
       outline: none;
+    }
+
+    /* Reading Response Section: Framed with Dark Pink border and readable line spacing */
+    .reading-response-box {
+      border: 2px solid var(--dark-pink);
+      padding: 24px;
+      background-color: rgba(11, 9, 18, 0.78);
+      box-shadow: 0 0 16px rgba(194, 58, 128, 0.18);
+    }
+
+    .reading-response-box p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      letter-spacing: 0.5px;
+      color: var(--silver);
+    }
+
+    .reading-response-box p + p {
+      margin-top: 16px;
     }
 
     /* Responsive Breakpoints for Tablet & Mobile Viewports (<900px) */
@@ -224,6 +244,19 @@
       <!-- Slot 14: Experimental Editorial Marketing Portfolio Progress -->
       <a class="assignment-card" href="marketing-portfolio.html">14 Experimental: Editorial Marketing Portfolio</a>
     </div>
+
+    <!-- Reading Response Section: Oy, A.I. by Jaron Lanier -->
+    <section aria-labelledby="oy-ai-response-heading">
+      <h2 id="oy-ai-response-heading" class="section-heading">Oy, A.I. Reading Response</h2>
+      <div class="reading-response-box">
+        <p>
+          &ldquo;The best way to make a human aggregation worse is to worship it.&rdquo; This sentence in Oy, A.I. stands out the most, as it simply states one of the biggest issues with A.I.; the way in which we use, or rather, worship it. In this piece, Jaron Lanier argues for the betterment of AI. He states that one of the best ways to better AI would be to simply add the sources. In the case of writing and art, AI acts as a mashup of ideas. This isn&rsquo;t the issue itself, but the removal of other&rsquo;s inspirations is the issue.
+        </p>
+        <p>
+          I enjoyed the inclusion of the Turing Test, and how he states that it is very human to want to fool others with a sense of perfection. Also, the Cohen line of everything having cracks, and in the cracks is where we find the light. This false sense of perfection is where AI loses its humanity. And it&rsquo;s the loss of humanity that is causing a sense of false worship. I agree with Lanier, as I have recently begun to use AI more, and I find its usefulness/convenience beneficial. I also appreciate this sentiment against perfection, and after reading this piece, intend to be more mindful about sourcing and integrating natural human chaos into AI projects.
+        </p>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -282,6 +315,11 @@
         requestAnimationFrame(animateStarfield);
       }
 
+      animateStarfield();
+    })();
+  </script>
+</body>
+</html>
       animateStarfield();
     })();
   </script>
