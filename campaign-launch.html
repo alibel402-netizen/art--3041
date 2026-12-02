@@ -2259,132 +2259,68 @@
 
     function createProceduralArtworks() {
       const presets = [
-        { id: 1, label: "Sea & Sun Motel", render: (ctx, w, h) => {
+        { id: 1, label: "Americana Motel", src: "americana-motel.jpg", render: (ctx, w, h) => {
           const g = ctx.createLinearGradient(0, 0, 0, h);
           g.addColorStop(0, '#5C748C'); g.addColorStop(0.5, '#BA7A56'); g.addColorStop(1, '#6F3E22');
           ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#483020'; ctx.beginPath();
-          ctx.moveTo(0, h * 0.7); ctx.lineTo(w * 0.45, h * 0.28); ctx.lineTo(w, h * 0.75); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
-          ctx.fillStyle = '#22150C'; ctx.fillRect(w * 0.1, h * 0.12, w * 0.45, h * 0.22);
-          ctx.strokeStyle = '#EAC086'; ctx.lineWidth = 3; ctx.strokeRect(w * 0.1, h * 0.12, w * 0.45, h * 0.22);
-          ctx.fillStyle = '#EAC086'; ctx.font = 'bold 24px serif'; ctx.fillText('SEA & SUN', w * 0.14, h * 0.20);
-          ctx.font = 'bold 34px sans-serif'; ctx.fillText('MOTEL', w * 0.14, h * 0.28);
-          ctx.fillStyle = '#C23A80'; ctx.fillRect(w * 0.15, h * 0.36, w * 0.35, h * 0.08);
-          ctx.fillStyle = '#FFF'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('COLOR TV by RCA', w * 0.17, h * 0.41);
         }},
-        { id: 2, label: "NBK Barn Interior", render: (ctx, w, h) => { ctx.fillStyle = '#080506'; ctx.fillRect(0, 0, w, h); }},
-        { id: 3, label: "Stevie Nicks (White)", render: (ctx, w, h) => {
-          const g = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, h*0.6);
-          g.addColorStop(0, '#1D1C34'); g.addColorStop(1, '#07060F');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#EDE6D6'; ctx.beginPath();
-          ctx.ellipse(w * 0.52, h * 0.52, w * 0.16, h * 0.38, -0.05, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(237, 230, 214, 0.5)'; ctx.beginPath();
-          ctx.moveTo(w * 0.4, h * 0.36); ctx.lineTo(w * 0.2, h * 0.85); ctx.lineTo(w * 0.55, h * 0.65); ctx.fill();
-        }},
-        { id: 4, label: "Sunburst California", render: (ctx, w, h) => {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, '#537895'); g.addColorStop(0.4, '#C23A80'); g.addColorStop(0.7, '#E7717D'); g.addColorStop(1, '#DDA15E');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'; ctx.beginPath();
-          ctx.arc(w * 0.5, h * 0.22, 65, 0, Math.PI * 2); ctx.fill();
-          for (let i = 0; i < 36; i++) {
-            const rad = (i / 36) * Math.PI * 2;
-            ctx.strokeStyle = 'rgba(255, 255, 230, 0.22)'; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(w * 0.5, h * 0.22);
-            ctx.lineTo(w * 0.5 + Math.cos(rad) * w, h * 0.22 + Math.sin(rad) * h); ctx.stroke();
-          }
-        }},
-        { id: 5, label: "Desert Gloom Coyote", render: (ctx, w, h) => { ctx.fillStyle = '#D4B895'; ctx.fillRect(0, 0, w, h); }},
-        { id: 6, label: "NBK Red Car Hood", render: (ctx, w, h) => {
-          ctx.fillStyle = '#4EA8DE'; ctx.fillRect(0, 0, w, h * 0.55);
-          ctx.fillStyle = '#E63946'; ctx.beginPath();
-          ctx.moveTo(0, h * 0.65); ctx.lineTo(w, h * 0.60); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
-          ctx.fillStyle = '#1D3557'; ctx.fillRect(w * 0.15, h * 0.38, w * 0.25, h * 0.35);
-          ctx.fillStyle = '#E63946'; ctx.fillRect(w * 0.42, h * 0.36, w * 0.20, h * 0.36);
-        }},
-        { id: 7, label: "Patti Smith (Horses)", render: (ctx, w, h) => { ctx.fillStyle = '#ECECEC'; ctx.fillRect(0, 0, w, h); }},
-        { id: 8, label: "Patti & Mapplethorpe", render: (ctx, w, h) => {
-          ctx.fillStyle = '#0E0E12'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#333'; ctx.fillRect(0, 0, w * 0.48, h);
-          ctx.fillStyle = '#CFCFCF'; ctx.beginPath();
-          ctx.arc(w * 0.22, h * 0.36, 50, 0, Math.PI * 2);
-          ctx.arc(w * 0.65, h * 0.32, 58, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#D8DCE6'; ctx.font = 'bold 22px serif'; ctx.fillText('ROBERT & PATTI', w * 0.38, h * 0.88);
-        }},
-        { id: 9, label: "Route 66 Classic", render: (ctx, w, h) => {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, '#DDA15E'); g.addColorStop(0.5, '#BC6C25'); g.addColorStop(1, '#283618');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#333'; ctx.beginPath();
-          ctx.moveTo(w * 0.46, h * 0.35); ctx.lineTo(w * 0.54, h * 0.35); ctx.lineTo(w * 0.75, h); ctx.lineTo(w * 0.25, h); ctx.fill();
-          ctx.strokeStyle = '#FFF'; ctx.lineWidth = 4; ctx.strokeText('ROUTE 66', w * 0.42, h * 0.72);
-        }},
-        { id: 10, label: "Stevie Nicks (Black)", render: (ctx, w, h) => { ctx.fillStyle = '#9E978E'; ctx.fillRect(0, 0, w, h); }},
-        { id: 11, label: "Fleetwood Mac Rumours", render: (ctx, w, h) => {
-          ctx.fillStyle = '#F4F1DE'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#0F0E17'; ctx.beginPath();
-          ctx.arc(w * 0.32, h * 0.22, 38, 0, Math.PI * 2); ctx.fill();
-          ctx.fillRect(w * 0.26, h * 0.28, w * 0.14, h * 0.65);
-          ctx.fillStyle = '#222'; ctx.font = 'bold 28px serif'; ctx.fillText('FLEETWOOD MAC', w * 0.42, h * 0.18);
-          ctx.font = 'italic 34px serif'; ctx.fillText('RUMOURS', w * 0.52, h * 0.26);
-        }},
-        { id: 12, label: "Gloomy Fog Desert", render: (ctx, w, h) => { ctx.fillStyle = '#A8A7A7'; ctx.fillRect(0, 0, w, h); }},
-        { id: 13, label: "The Love Witch Tarot", render: (ctx, w, h) => {
-          ctx.fillStyle = '#C23A80'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#1D1322'; ctx.beginPath();
-          ctx.arc(w * 0.48, h * 0.35, 75, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FFF'; ctx.fillRect(w * 0.55, h * 0.48, w * 0.22, h * 0.32);
-          ctx.strokeStyle = '#DDA15E'; ctx.lineWidth = 3; ctx.strokeRect(w * 0.55, h * 0.48, w * 0.22, h * 0.32);
-          ctx.fillStyle = '#E63946'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('XIII - DEATH', w * 0.57, h * 0.64);
-        }},
-        { id: 14, label: "70s Motel Room", render: (ctx, w, h) => { ctx.fillStyle = '#784E2D'; ctx.fillRect(0, 0, w, h); }},
-        { id: 15, label: "NBK Demon (Original)", render: (ctx, w, h) => { ctx.fillStyle = '#1A120B'; ctx.fillRect(0, 0, w, h); }},
-        { id: 16, label: "70s Modernist Interior", render: (ctx, w, h) => {
-          ctx.fillStyle = '#E9D8A6'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#CA6702'; ctx.fillRect(w * 0.5, h * 0.65, w * 0.45, h * 0.25);
-          ctx.fillStyle = '#2D6A4F'; ctx.beginPath();
-          ctx.ellipse(w * 0.15, h * 0.72, 45, 70, 0.4, 0, Math.PI * 2); ctx.fill();
-          for (let i = 0; i < 6; i++) {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.4)'; ctx.fillRect(i * (w / 6), 0, 4, h);
-          }
-        }},
-        { id: 17, label: "Know Your Power Poster", render: (ctx, w, h) => {
-          ctx.fillStyle = '#264653'; ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = '#E76F51'; ctx.lineWidth = 6; ctx.strokeRect(12, 12, w - 24, h - 24);
-          ctx.fillStyle = '#F4A261'; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.5, 60, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#E76F51'; ctx.font = 'bold 24px serif'; ctx.textAlign = 'center';
-          ctx.fillText('KNOW YOUR POWER', w * 0.5, h * 0.20);
-        }},
-        { id: 18, label: "Desert Canyon Muscle Car", render: (ctx, w, h) => { ctx.fillStyle = '#E76F51'; ctx.fillRect(0, 0, w, h); }},
-        { id: 19, label: "70s Street Glam Rock", render: (ctx, w, h) => { ctx.fillStyle = '#495057'; ctx.fillRect(0, 0, w, h); }},
-        { id: 20, label: "Warm Retro Living Room", render: (ctx, w, h) => {
-          ctx.fillStyle = '#C25920'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#E07A5F'; ctx.fillRect(w * 0.2, h * 0.3, w * 0.6, h * 0.4);
-          ctx.fillStyle = '#81B29A'; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.38, 45, 0, Math.PI * 2); ctx.fill();
-        }},
-        { id: 21, label: "Western Motel Route 66", render: (ctx, w, h) => {
-          ctx.fillStyle = '#E9C46A'; ctx.fillRect(0, 0, w, h * 0.45);
-          ctx.fillStyle = '#264653'; ctx.fillRect(0, h * 0.45, w, h * 0.55);
-          ctx.fillStyle = '#F4A261'; ctx.fillRect(w * 0.62, h * 0.14, w * 0.32, h * 0.30);
-          ctx.fillStyle = '#111'; ctx.font = '900 18px serif'; ctx.fillText('WESTERN MOTEL', w * 0.64, h * 0.26);
-        }},
-        { id: 22, label: "Eve Babitz Book Cover", render: (ctx, w, h) => {
-          ctx.fillStyle = '#C23A80'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#0B0912'; ctx.fillRect(w * 0.25, h * 0.25, w * 0.5, h * 0.45);
-          ctx.strokeStyle = '#D8DCE6'; ctx.lineWidth = 2; ctx.strokeRect(w * 0.25, h * 0.25, w * 0.5, h * 0.45);
-          ctx.fillStyle = '#D8DCE6'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('SLOW DAYS, FAST COMPANY', w * 0.5, h * 0.36);
-          ctx.fillText('EVE BABITZ', w * 0.5, h * 0.52);
-        }}
+        { id: 2, label: "NBK Barn Interior", src: "nbk-demon.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#080506'; ctx.fillRect(0, 0, w, h); }},
+        { id: 3, label: "Stevie Nicks (White)", src: "stevie-nicks-white-fit.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#1D1C34'; ctx.fillRect(0, 0, w, h); }},
+        { id: 4, label: "Sunburst California", src: "sun-burst california-dreamin.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#C23A80'; ctx.fillRect(0, 0, w, h); }},
+        { id: 5, label: "Desert Gloom Coyote", src: "wolf-desert-gloom.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#D4B895'; ctx.fillRect(0, 0, w, h); }},
+        { id: 6, label: "NBK Red Car Hood", src: "nbk-red.webp", render: (ctx, w, h) => { ctx.fillStyle = '#E63946'; ctx.fillRect(0, 0, w, h); }},
+        { id: 7, label: "Patti Smith (Horses)", src: "patti-smith-horses.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#ECECEC'; ctx.fillRect(0, 0, w, h); }},
+        { id: 8, label: "Patti & Mapplethorpe", src: "ps-and-rm.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#0E0E12'; ctx.fillRect(0, 0, w, h); }},
+        { id: 9, label: "Route 66 Classic", src: "route-66-desert-with-scenic-sky-classic-vintage-image-with-nobody-frame_926199-3493606.avif", render: (ctx, w, h) => { ctx.fillStyle = '#BC6C25'; ctx.fillRect(0, 0, w, h); }},
+        { id: 10, label: "Stevie Nicks (Black)", src: "stevie-nicks-black-fit.jpeg", render: (ctx, w, h) => { ctx.fillStyle = '#9E978E'; ctx.fillRect(0, 0, w, h); }},
+        { id: 11, label: "70s Road Trip", src: "70s-road-trip.jpeg", render: (ctx, w, h) => { ctx.fillStyle = '#C18244'; ctx.fillRect(0, 0, w, h); }},
+        { id: 12, label: "70s Show Cast", src: "70s-show.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#A84B24'; ctx.fillRect(0, 0, w, h); }},
+        { id: 13, label: "70s Rock Fashion", src: "70s-rock-fashion.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#6A3360'; ctx.fillRect(0, 0, w, h); }},
+        { id: 14, label: "70s Motel Room", src: "motel-room-70s.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#784E2D'; ctx.fillRect(0, 0, w, h); }},
+        { id: 15, label: "NBK Demon (Original)", src: "nbk-demon.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#1A120B'; ctx.fillRect(0, 0, w, h); }},
+        { id: 16, label: "70s Interior", src: "70s-interior.webp", render: (ctx, w, h) => { ctx.fillStyle = '#E9D8A6'; ctx.fillRect(0, 0, w, h); }},
+        { id: 17, label: "70s Poster", src: "70s-poster.avif", render: (ctx, w, h) => { ctx.fillStyle = '#264653'; ctx.fillRect(0, 0, w, h); }},
+        { id: 18, label: "Desert Canyon Car", src: "70s-road-trip.jpeg", render: (ctx, w, h) => { ctx.fillStyle = '#E76F51'; ctx.fillRect(0, 0, w, h); }},
+        { id: 19, label: "70s Street Glam", src: "70s-rock-fashion.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#495057'; ctx.fillRect(0, 0, w, h); }},
+        { id: 20, label: "Retro Living Room", src: "70s-interior.webp", render: (ctx, w, h) => { ctx.fillStyle = '#C25920'; ctx.fillRect(0, 0, w, h); }},
+        { id: 21, label: "Western Motel", src: "americana-motel.jpg", render: (ctx, w, h) => { ctx.fillStyle = '#E9C46A'; ctx.fillRect(0, 0, w, h); }},
+        { id: 22, label: "Know Your Power", src: "70s-poster.avif", render: (ctx, w, h) => { ctx.fillStyle = '#C23A80'; ctx.fillRect(0, 0, w, h); }}
       ];
 
       return presets;
     }
 
     const ALL_PRESETS = createProceduralArtworks();
-    const HERO_SEQUENCE_IDS = [1, 3, 4, 6, 8, 9, 11, 13, 16, 17, 20, 21];
+    const HERO_SEQUENCE_IDS = [1, 3, 4, 6, 8, 9, 10, 11, 12, 13, 16, 17];
     const HERO_SEQUENCE = HERO_SEQUENCE_IDS.map(id => ALL_PRESETS.find(p => p.id === id));
+    const loadedHeroImages = new Map();
+
+    function preloadHeroImage(asset, onReady) {
+      if (!asset || !asset.src) return;
+      if (loadedHeroImages.has(asset.src)) {
+        const cached = loadedHeroImages.get(asset.src);
+        if (cached.complete && cached.naturalWidth > 0 && onReady) onReady(cached);
+        return;
+      }
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        loadedHeroImages.set(asset.src, img);
+        if (onReady) onReady(img);
+      };
+      img.src = encodeURI(asset.src);
+    }
+
+    function drawCoverImage(ctx, img, w, h) {
+      const iw = img.naturalWidth || w;
+      const ih = img.naturalHeight || h;
+      const scale = Math.max(w / iw, h / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (w - dw) / 2;
+      const dy = (h - dh) / 2;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
 
     function drawAssetOnCanvas(canvas, asset, fullStageW, fullStageH, offsetX, offsetY, tileW, tileH) {
       const dpr = window.devicePixelRatio || 1;
@@ -2395,16 +2331,40 @@
       const ctx = canvas.getContext('2d');
       ctx.save();
       ctx.scale(dpr, dpr);
+
+      const cachedImg = asset && asset.src ? loadedHeroImages.get(asset.src) : null;
+      const hasLoadedImg = cachedImg && cachedImg.complete && cachedImg.naturalWidth > 0;
+
       if (typeof offsetX === 'number' && typeof offsetY === 'number') {
         ctx.translate(-offsetX, -offsetY);
-        asset.render(ctx, fullStageW || w, fullStageH || h);
+        const stageW = fullStageW || w;
+        const stageH = fullStageH || h;
+        if (hasLoadedImg) {
+          drawCoverImage(ctx, cachedImg, stageW, stageH);
+        } else {
+          asset.render(ctx, stageW, stageH);
+          preloadHeroImage(asset, () => {
+            if (HERO_SEQUENCE[currentSequenceIndex] === asset) {
+              applySequenceImageToStamps(asset);
+            }
+          });
+        }
       } else {
-        asset.render(ctx, w, h);
+        if (hasLoadedImg) {
+          drawCoverImage(ctx, cachedImg, w, h);
+        } else {
+          asset.render(ctx, w, h);
+          preloadHeroImage(asset, () => {
+            renderMoodboardStrip();
+          });
+        }
       }
+
       ctx.restore();
     }
 
     function applySequenceImageToStamps(asset) {
+      preloadHeroImage(asset);
       const stageW = heroStage.clientWidth;
       const stageH = heroStage.clientHeight;
       stampElements.forEach((s) => {
@@ -2428,6 +2388,7 @@
       const cellW = stageW / cols;
       const cellH = stageH / rows;
       const activeAsset = HERO_SEQUENCE[currentSequenceIndex];
+      preloadHeroImage(activeAsset);
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -3242,4 +3203,5 @@
     });
   </script>
 </body>
+</html>
 </html>
