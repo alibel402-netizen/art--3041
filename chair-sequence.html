@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chair Sequence // ART 3041 — Aliou Diallo</title>
+
+  <!-- Google Fonts: UnifrakturCook for Gothic Headings & Nameplate, Cinzel Decorative for Body & Labels -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Plain-English CSS Variables: Blackberry Black (#0B0912), Moonlight Silver (#D8DCE6), Dark Pink (#C23A80) */
+    :root {
+      --bg-black: #0B0912;
+      --silver: #D8DCE6;
+      --dark-pink: #C23A80;
+      --font-gothic: 'UnifrakturCook', cursive;
+      --font-roman: 'Cinzel Decorative', serif;
+    }
+
+    /* Universal Reset: Strict 0px border-radius across all elements */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+    }
+
+    /* Base Body: Blackberry Black background with Moonlight Silver typography */
+    body {
+      background-color: var(--bg-black);
+      color: var(--silver);
+      font-family: var(--font-roman);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fixed Canvas Starfield: Drifting silver and dark pink particles behind content */
+    #starfield-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Hero Banner: Full-width top header with 40% black overlay and top-left nameplate */
+    .hero-banner {
+      width: 100%;
+      height: 420px;
+      position: relative;
+      z-index: 2;
+      background-color: #140E22;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        radial-gradient(circle at 75% 30%, rgba(194, 58, 128, 0.28), transparent 60%),
+        url('hero.jpeg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border-bottom: 2px solid var(--dark-pink);
+    }
+
+    /* Student Nameplate: Top-left 24px padding in UnifrakturCook */
+    .hero-nameplate {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      font-family: var(--font-gothic);
+      font-size: 4.5rem;
+      line-height: 1;
+      color: var(--silver);
+      text-shadow: 0 0 12px rgba(194, 58, 128, 0.45);
+    }
+
+    /* Main Content Container: Max 1400px width, 48px vertical padding */
+    .content-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Page Header & Back Navigation */
+    .top-nav {
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      display: inline-block;
+      padding: 12px 16px;
+      border: 2px solid var(--dark-pink);
+      color: var(--dark-pink);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: transparent;
+      transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus {
+      background-color: var(--dark-pink);
+      color: var(--silver);
+      box-shadow: 0 0 14px rgba(194, 58, 128, 0.4);
+      outline: none;
+    }
+
+    h1 {
+      font-family: var(--font-gothic);
+      font-size: 4.5rem;
+      line-height: 1.1;
+      color: var(--silver);
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      color: var(--silver);
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+
+    h2 {
+      font-family: var(--font-gothic);
+      font-size: 3rem;
+      line-height: 1.1;
+      color: var(--silver);
+      border-bottom: 1px solid var(--dark-pink);
+      padding-bottom: 8px;
+      margin-bottom: 32px;
+    }
+
+    /* Sequence Grid: 3 columns desktop (>=900px), 1 column mobile (<900px), 24px gap */
+    .sequence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Individual Sequence Card: 2px Dark Pink border, Blackberry Black surface */
+    .sequence-card {
+      border: 2px solid var(--dark-pink);
+      background-color: rgba(11, 9, 18, 0.85);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 0 14px rgba(194, 58, 128, 0.16);
+      transition: box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .sequence-card:hover {
+      box-shadow: 0 0 18px rgba(194, 58, 128, 0.4);
+    }
+
+    .sequence-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--dark-pink);
+      cursor: zoom-in;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-step {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--dark-pink);
+      text-transform: uppercase;
+    }
+
+    .card-prompt {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--silver);
+      border-top: 1px solid rgba(194, 58, 128, 0.45);
+      padding-top: 10px;
+    }
+
+    /* Lightbox Modal for Inspecting Any Chair Frame */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 9, 18, 0.92);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      max-width: 760px;
+      width: 100%;
+      border: 2px solid var(--dark-pink);
+      background: var(--bg-black);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 0 24px rgba(194, 58, 128, 0.45);
+    }
+
+    .lightbox-panel img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-prompt {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--silver);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .close-btn {
+      padding: 12px 16px;
+      border: 2px solid var(--dark-pink);
+      background: transparent;
+      color: var(--dark-pink);
+      font-family: var(--font-roman);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .close-btn:hover {
+      background-color: var(--dark-pink);
+      color: var(--silver);
+    }
+
+    /* Responsive Breakpoints (<900px) */
+    @media (max-width: 899px) {
+      .hero-banner {
+        height: 280px;
+      }
+      .hero-nameplate {
+        font-size: 3rem;
+        top: 20px;
+        left: 20px;
+      }
+      h1 {
+        font-size: 3rem;
+      }
+      h2 {
+        font-size: 2.25rem;
+      }
+      .sequence-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Starfield Canvas -->
+  <canvas id="starfield-canvas"></canvas>
+
+  <!-- Full-Width Hero Banner with Nameplate -->
+  <header class="hero-banner">
+    <div class="hero-nameplate">Aliou Diallo</div>
+  </header>
+
+  <!-- Main Gallery Content -->
+  <main class="content-container">
+    <div class="top-nav">
+      <a class="back-link" href="index.html">← Back to Index</a>
+    </div>
+
+    <h1>Chair Sequence</h1>
+    <p class="subtitle">
+      ART 3041 · Fall 2026 — Iterative prompt progression pairing each generated image (chair1.jpg – chair7.jpg) with its exact prompt.
+    </p>
+
+    <h2>Generations (chair1.jpg – chair7.jpg)</h2>
+
+    <div class="sequence-grid">
+      <article class="sequence-card">
+        <img src="chair1.jpg" alt="chair1.jpg" data-prompt="first can you generate an image of a chair in the middle of a room">
+        <div class="card-meta">
+          <span class="card-step">01 · chair1.jpg</span>
+          <p class="card-prompt">&ldquo;first can you generate an image of a chair in the middle of a room&rdquo;</p>
+        </div>
+      </article>
+
+      <article class="sequence-card">
+        <img src="chair2.jpg" alt="chair2.jpg" data-prompt="now make it a lounge chair in the middle of a room belonging to a cool NYC young adult living in the late 90s">
+        <div class="card-meta">
+          <span class="card-step">02 · chair2.jpg</span>
+          <p class="card-prompt">&ldquo;now make it a lounge chair in the middle of a room belonging to a cool NYC young adult living in the late 90s&rdquo;</p>
+        </div>
+      </article>
+
+      <article class="sequence-card">
+        <img src="chair3.jpg" alt="chair3.jpg" data-prompt="a whimsygoth chair in the middle of a 90's witchy room (Phoebe Buffet from friends). with flowers and mirrors and posters on the walls, and the walls are plum, and the room is cluttered with pretty furniture">
+        <div class="card-meta">
+          <span class="card-step">03 · chair3.jpg</span>
+          <p class="card-prompt">&ldquo;a whimsygoth chair in the middle of a 90&rsquo;s witchy room (Phoebe Buffet from friends). with flowers and mirrors and posters on the walls, and the walls are plum, and the room is cluttered with pretty furniture&rdquo;</p>
+        </div>
+      </article>
+
+      <article class="sequence-card">
+        <img src="chair4.jpg" alt="chair4.jpg" data-prompt="make it MTV downtown style">
+        <div class="card-meta">
+          <span class="card-step">04 · chair4.jpg</span>
+          <p class="card-prompt">&ldquo;make it MTV downtown style&rdquo;</p>
+        </div>
+      </article>
+
+      <article class="sequence-card">
+        <img src="chair5.jpg" alt="chair5.jpg" data-prompt="what if the picture looked like it was drawn from the ceiling looking down at and angle?">
+        <div class="card-meta">
+          <span class="card-step">05 · chair5.jpg</span>
+          <p class="card-prompt">&ldquo;what if the picture looked like it was drawn from the ceiling looking down at and angle?&rdquo;</p>
+        </div>
+      </article>
+
+      <article class="sequence-card">
+        <img src="chair6.jpg" alt="chair6.jpg" data-prompt="perfect, what if it were more like this? (reference photo)">
+        <div class="card-meta">
+          <span class="card-step">06 · chair6.jpg</span>
+          <p class="card-prompt">&ldquo;perfect, what if it were more like this?&rdquo; (reference photo)</p>
+        </div>
+      </article>
+
+      <article class="sequence-card">
+        <img src="chair7.jpg" alt="chair7.jpg" data-prompt="Top-down high-angle ceiling camera shot looking down at a cluttered 1990s witchy whimsygoth NYC apartment room centered on a plush tufted plum velvet armchair draped with a celestial sun-and-moon fringe throw and an open book. Plum-painted walls lined with ornate antique and sunburst mirrors, dried floral bundles, rose garlands, a beaded chandelier glow, and indie dream-pop gig posters. Surrounding rugs, low wooden tables with taper candles and a fringed lamp, vinyl crates, cassettes, an acoustic guitar, floor cushions, and apothecary jars on a wooden cabinet. Illustrated in a nostalgic 1990s MTV Downtown animated ink-outline style with bold dark contours, moody twilight shadows, warm candle and amber highlights, subtle cel-shaded depth, and soft hand-drawn grain, --ar 3:4 (ChatGPT)">
+        <div class="card-meta">
+          <span class="card-step">07 · chair7.jpg</span>
+          <p class="card-prompt">&ldquo;Top-down high-angle ceiling camera shot looking down at a cluttered 1990s witchy whimsygoth NYC apartment room centered on a plush tufted plum velvet armchair draped with a celestial sun-and-moon fringe throw and an open book. Plum-painted walls lined with ornate antique and sunburst mirrors, dried floral bundles, rose garlands, a beaded chandelier glow, and indie dream-pop gig posters. Surrounding rugs, low wooden tables with taper candles and a fringed lamp, vinyl crates, cassettes, an acoustic guitar, floor cushions, and apothecary jars on a wooden cabinet. Illustrated in a nostalgic 1990s MTV Downtown animated ink-outline style with bold dark contours, moody twilight shadows, warm candle and amber highlights, subtle cel-shaded depth, and soft hand-drawn grain, --ar 3:4&rdquo; (ChatGPT)</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Lightbox Preview Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-panel">
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-prompt" id="lightboxPrompt"></p>
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button class="close-btn" id="closeLightbox" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Plain-English JavaScript: Drifting Silver and Dark Pink Starfield Canvas */
+    (function () {
+      const canvas = document.getElementById('starfield-canvas');
+      const ctx = canvas.getContext('2d');
+      const stars = [];
+      const STAR_COUNT = 140;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 2.2 + 0.8,
+          speedX: (Math.random() - 0.5) * 1.3,
+          speedY: -(Math.random() * 1.9 + 0.7),
+          alpha: Math.random() * 0.7 + 0.25,
+          twinkleSpeed: Math.random() * 0.03 + 0.01,
+          isPink: Math.random() > 0.75
+        });
+      }
+
+      function animateStarfield() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.y += s.speedY;
+          s.x += s.speedX;
+          s.alpha += Math.sin(Date.now() * s.twinkleSpeed) * 0.012;
+
+          if (s.y < 0) s.y = canvas.height;
+          if (s.x < 0) s.x = canvas.width;
+          if (s.x > canvas.width) s.x = 0;
+
+          const boundedAlpha = Math.max(0.15, Math.min(0.9, s.alpha));
+          ctx.fillStyle = s.isPink
+            ? `rgba(194, 58, 128, ${boundedAlpha})`
+            : `rgba(216, 220, 230, ${boundedAlpha})`;
+
+          ctx.fillRect(s.x, s.y, s.size, s.size);
+        }
+
+        requestAnimationFrame(animateStarfield);
+      }
+
+      animateStarfield();
+    })();
+
+    /* Plain-English JavaScript: Click Any Sequence Image to Open Lightbox Preview with Prompt */
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxPrompt = document.getElementById('lightboxPrompt');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('closeLightbox');
+
+      document.querySelectorAll('.sequence-card img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.getAttribute('src');
+          lightboxImg.alt = img.alt;
+          lightboxPrompt.textContent = img.dataset.prompt || '';
+          lightboxCaption.textContent = img.alt;
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeModal() {
+        lightbox.classList.remove('open');
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
