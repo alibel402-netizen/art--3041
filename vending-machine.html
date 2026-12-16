@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APOTHECARY 1999 v2 // Astral Dispenser — ART 3041</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM VARIABLES & RESET
+       Palette: Blackberry Black (#0B0912), Moonlight Silver (#D8DCE6), Dark Pink (#C23A80)
+       Strict 0px square corners across every element
+       ========================================================================== */
+    :root {
+      --bg-blackberry: #0B0912;
+      --bg-panel: #120E1D;
+      --bg-deep: #06040A;
+      --silver: #D8DCE6;
+      --silver-dim: rgba(216, 220, 230, 0.58);
+      --silver-faint: rgba(216, 220, 230, 0.15);
+      --pink: #C23A80;
+      --pink-bright: #E84A9C;
+      --pink-glow: rgba(194, 58, 128, 0.45);
+      --font-gothic: 'UnifrakturCook', cursive;
+      --font-body: 'Cinzel Decorative', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+    }
+
+    body {
+      background-color: var(--bg-blackberry);
+      color: var(--silver);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       DRIFTING CELESTIAL STARFIELD
+       ========================================================================== */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       HEADER BAR
+       ========================================================================== */
+    header {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      padding: 20px 24px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--silver-faint);
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-gothic);
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      color: var(--silver);
+      letter-spacing: 2px;
+      text-shadow: 0 0 18px var(--pink-glow), 2px 2px 0px var(--pink);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pink-bright);
+      margin-top: 6px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-system {
+      background: var(--bg-panel);
+      color: var(--silver);
+      border: 1px solid var(--silver-dim);
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      padding: 8px 13px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
+    }
+
+    .btn-system:hover {
+      border-color: var(--pink-bright);
+      background: var(--pink);
+      color: #fff;
+      box-shadow: 0 0 12px var(--pink-glow);
+    }
+
+    .btn-system.active {
+      border-color: var(--pink-bright);
+      background: rgba(194, 58, 128, 0.25);
+    }
+
+    /* ==========================================================================
+       MAIN VENDING CHASSIS
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      padding: 22px 20px 36px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* LEFT SIDE: GLASS VITRINE WITH DIAGONAL GLARE & SHAKE */
+    .vitrine-chassis {
+      background: linear-gradient(180deg, #161124 0%, #0B0912 100%);
+      border: 2px solid var(--silver);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.92), inset 0 0 26px rgba(194, 58, 128, 0.2);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Diagonal silver & pink glass reflection across the vitrine */
+    .vitrine-chassis::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(
+        118deg,
+        transparent 22%,
+        rgba(216, 220, 230, 0.05) 31%,
+        rgba(232, 74, 156, 0.08) 35%,
+        rgba(216, 220, 230, 0.03) 39%,
+        transparent 47%
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes machineShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-5px, 3px); }
+      30% { transform: translate(5px, -3px); }
+      45% { transform: translate(-4px, -2px); }
+      60% { transform: translate(4px, 2px); }
+      75% { transform: translate(-2px, 1px); }
+    }
+
+    .vitrine-chassis.shaking {
+      animation: machineShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    .vitrine-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--silver-faint);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--silver-dim);
+      position: relative;
+      z-index: 5;
+    }
+
+    .vitrine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      position: relative;
+      z-index: 3;
+    }
+
+    @media (max-width: 560px) {
+      .vitrine-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* VENDING SLOT */
+    .slot-card {
+      background: rgba(11, 9, 18, 0.94);
+      border: 1px solid var(--silver-faint);
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-height: 180px;
+    }
+
+    .slot-card:hover:not(.sold-out) {
+      border-color: var(--pink-bright);
+      box-shadow: inset 0 0 18px rgba(194, 58, 128, 0.28), 0 0 12px rgba(194, 58, 128, 0.25);
+    }
+
+    .slot-card.selected:not(.sold-out) {
+      border: 1px solid var(--pink-bright);
+      background: rgba(194, 58, 128, 0.16);
+      box-shadow: inset 0 0 22px rgba(194, 58, 128, 0.42);
+    }
+
+    .slot-card.sold-out {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slot-code-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: var(--silver);
+      color: var(--bg-blackberry);
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 3px 7px;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .slot-card.selected .slot-code-badge {
+      background: var(--pink-bright);
+      color: #fff;
+    }
+
+    .slot-price-tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      border-left: 1px solid var(--silver-faint);
+      border-bottom: 1px solid var(--silver-faint);
+      color: var(--pink-bright);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 6px;
+      z-index: 2;
+    }
+
+    /* ANIMATED MULTI-RING WIRE SPIRAL COIL */
+    .spiral-coil-wrap {
+      position: absolute;
+      bottom: 33px;
+      width: 68px;
+      height: 18px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spiral-svg {
+      width: 68px;
+      height: 18px;
+      overflow: visible;
+    }
+
+    @keyframes coilSpinPush {
+      0% { transform: translateX(0) scaleX(1); }
+      35% { transform: translateX(6px) scaleX(1.18); }
+      70% { transform: translateX(-4px) scaleX(0.92); }
+      100% { transform: translateX(0) scaleX(1); }
+    }
+
+    .slot-card.dispensing .spiral-svg {
+      animation: coilSpinPush 0.65s ease-in-out;
+    }
+
+    .artifact-stage {
+      width: 98px;
+      height: 98px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    .slot-card:hover:not(.sold-out) .artifact-stage {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .slot-card.dispensing .artifact-stage {
+      animation: dropIntoChute 0.65s cubic-bezier(.55,.06,.68,.19) forwards;
+    }
+
+    @keyframes dropIntoChute {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      60% { transform: translateY(62px) rotate(14deg); opacity: 0.85; }
+      100% { transform: translateY(145px) rotate(28deg); opacity: 0; }
+    }
+
+    .slot-label {
+      width: 100%;
+      text-align: center;
+      border-top: 1px solid var(--silver-faint);
+      padding-top: 6px;
+      margin-top: 8px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--silver);
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sold-out-banner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 9, 18, 0.72);
+      color: var(--pink-bright);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      border: 1px dashed var(--pink);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .art-svg {
+      width: 86px;
+      height: 86px;
+      filter: drop-shadow(0 0 9px rgba(194, 58, 128, 0.38));
+    }
+
+    /* ==========================================================================
+       RIGHT SIDE: CONTROL CONSOLE
+       ========================================================================== */
+    .console-chassis {
+      background: var(--bg-panel);
+      border: 2px solid var(--silver);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .vfd-screen {
+      background: var(--bg-deep);
+      border: 1px solid var(--pink);
+      box-shadow: inset 0 0 16px rgba(194, 58, 128, 0.35);
+      padding: 14px;
+      min-height: 94px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vfd-top-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: var(--pink-bright);
+    }
+
+    .vfd-main-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--silver);
+      margin-top: 8px;
+      line-height: 1.38;
+      text-shadow: 0 0 8px rgba(216, 220, 230, 0.35);
+    }
+
+    .coin-module {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--silver-faint);
+      padding: 12px;
+      background: rgba(11, 9, 18, 0.65);
+    }
+
+    .coin-info-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--silver);
+    }
+
+    .coin-info-sub {
+      font-size: 0.6rem;
+      color: var(--silver-dim);
+      margin-top: 3px;
+    }
+
+    .btn-insert-coin {
+      background: var(--pink);
+      color: #fff;
+      border: 1px solid var(--silver);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-insert-coin:hover {
+      background: var(--pink-bright);
+      box-shadow: 0 0 16px var(--pink-glow);
+    }
+
+    .btn-insert-coin:active {
+      transform: translateY(2px);
+    }
+
+    .coin-slit {
+      width: 6px;
+      height: 22px;
+      background: var(--bg-deep);
+      border: 1px solid var(--silver);
+      display: inline-block;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .key-btn {
+      background: var(--bg-blackberry);
+      color: var(--silver);
+      border: 1px solid var(--silver-dim);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 11px 0;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .key-btn:hover {
+      border-color: var(--pink-bright);
+      color: var(--pink-bright);
+      background: rgba(194, 58, 128, 0.14);
+    }
+
+    .key-btn:active {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .key-btn.clr-key {
+      border-color: var(--silver-dim);
+      color: var(--silver-dim);
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+    }
+
+    .key-btn.mystery-key {
+      grid-column: span 2;
+      border-color: var(--pink);
+      color: var(--pink-bright);
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      padding: 11px 8px;
+    }
+
+    .key-btn.mystery-key:hover {
+      background: var(--pink);
+      color: #fff;
+      box-shadow: 0 0 14px var(--pink-glow);
+    }
+
+    /* HINGED PUSH-FLAP COLLECTION CHUTE & TEARING FOIL PACKET */
+    .delivery-chute {
+      border: 2px solid var(--silver-dim);
+      background: var(--bg-deep);
+      padding: 14px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      perspective: 600px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .delivery-chute.has-item {
+      border-color: var(--pink-bright);
+      box-shadow: inset 0 0 22px rgba(194, 58, 128, 0.35), 0 0 15px rgba(194, 58, 128, 0.3);
+    }
+
+    .chute-flap {
+      transform-origin: top center;
+      transition: transform 0.38s cubic-bezier(.22,1,.36,1), color 0.2s;
+    }
+
+    .delivery-chute.has-item .chute-flap {
+      transform: rotateX(-34deg);
+      color: var(--pink-bright);
+    }
+
+    .chute-flap-label {
+      font-size: 0.64rem;
+      letter-spacing: 2.2px;
+      color: var(--silver-dim);
+      text-transform: uppercase;
+    }
+
+    .foil-packet-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .foil-half {
+      padding: 10px 12px;
+      border: 1px solid var(--silver);
+      background: linear-gradient(135deg, #1E1730 0%, #C23A80 50%, #1E1730 100%);
+      background-size: 200% 200%;
+      animation: foilShimmer 2.5s linear infinite;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      transition: transform 0.42s cubic-bezier(.22,1,.36,1), opacity 0.42s ease;
+    }
+
+    .foil-half.left {
+      border-right: 1px dashed #fff;
+    }
+
+    .foil-half.right {
+      border-left: 1px dashed #fff;
+    }
+
+    .foil-packet-wrap.tearing .foil-half.left {
+      transform: translate(-34px, -10px) rotate(-14deg);
+      opacity: 0;
+    }
+
+    .foil-packet-wrap.tearing .foil-half.right {
+      transform: translate(34px, -10px) rotate(14deg);
+      opacity: 0;
+    }
+
+    @keyframes foilShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==========================================================================
+       MODALS (REVEAL CARD & COLLECTED SATCHEL ARCHIVE)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 4, 10, 0.9);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .reveal-card {
+      width: 100%;
+      max-width: 510px;
+      background: var(--bg-panel);
+      border: 2px solid var(--pink-bright);
+      box-shadow: 0 0 42px rgba(194, 58, 128, 0.45);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .reveal-eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 2.8px;
+      color: var(--pink-bright);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .reveal-title {
+      font-family: var(--font-gothic);
+      font-size: 2.15rem;
+      color: var(--silver);
+      margin-bottom: 14px;
+      text-shadow: 0 0 12px var(--pink-glow);
+    }
+
+    .reveal-frame {
+      width: 158px;
+      height: 158px;
+      margin: 0 auto 16px;
+      border: 1px solid var(--silver);
+      background: var(--bg-blackberry);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 24px rgba(194, 58, 128, 0.32);
+    }
+
+    .reveal-frame .art-svg {
+      width: 124px;
+      height: 124px;
+    }
+
+    .reveal-notes {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      color: var(--pink-bright);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .reveal-fortune {
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--silver);
+      border-top: 1px solid var(--silver-faint);
+      border-bottom: 1px solid var(--silver-faint);
+      padding: 14px 8px;
+      margin-bottom: 20px;
+    }
+
+    .inventory-list {
+      max-height: 320px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0 20px;
+      text-align: left;
+    }
+
+    .inv-item {
+      border: 1px solid var(--silver-faint);
+      background: var(--bg-blackberry);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inv-item .art-svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .inv-item-title {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--silver);
+    }
+
+    .inv-item-code {
+      font-size: 0.58rem;
+      color: var(--pink-bright);
+    }
+
+    /* ==========================================================================
+       FOOTER & SHORTCUT HINT
+       ========================================================================== */
+    footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      padding: 14px 24px 20px;
+      border-top: 1px solid var(--silver-faint);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.62rem;
+      letter-spacing: 1.4px;
+      color: var(--silver-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="starfield"></canvas>
+
+  <header>
+    <div>
+      <h1 class="brand-title">Apothecary 1999</h1>
+      <p class="brand-sub">Astral Talisman &amp; Elixir Dispenser v2 // ART 3041</p>
+    </div>
+    <div class="header-controls">
+      <button class="btn-system active" id="soundToggleBtn" type="button">Audio: ON</button>
+      <button class="btn-system" id="satchelBtn" type="button">Satchel (<span id="satchelCount">0</span>)</button>
+      <button class="btn-system" id="restockBtn" type="button">Restock &amp; Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="vitrine-chassis" id="vitrineChassis" aria-label="Vending Display Case">
+      <div class="vitrine-header">
+        <span>SELECT CODE OR CLICK SPECIMEN</span>
+        <span id="stockStatus">9 / 9 IN STOCK</span>
+      </div>
+      <div class="vitrine-grid" id="vitrineGrid"></div>
+    </section>
+
+    <aside class="console-chassis" aria-label="Machine Controls">
+      <div class="vfd-screen">
+        <div class="vfd-top-row">
+          <span id="vfdCodeDisplay">CODE: --</span>
+          <span id="vfdCreditDisplay">CREDITS: 02</span>
+        </div>
+        <div class="vfd-main-text" id="vfdMessage">
+          INSERT ASTRAL COIN OR SELECT A SPECIMEN CODE (A1–C3).
+        </div>
+      </div>
+
+      <div class="coin-module">
+        <div>
+          <div class="coin-info-title">CELESTIAL TOKEN SLOT</div>
+          <div class="coin-info-sub">1 CREDIT PER VENDING CYCLE // KEY [C]</div>
+        </div>
+        <button class="btn-insert-coin" id="insertCoinBtn" type="button">
+          <span class="coin-slit"></span>
+          <span>+1 COIN</span>
+        </button>
+      </div>
+
+      <div>
+        <div class="keypad-grid" id="keypadGrid">
+          <button class="key-btn" data-key="A" type="button">A</button>
+          <button class="key-btn" data-key="B" type="button">B</button>
+          <button class="key-btn" data-key="C" type="button">C</button>
+          <button class="key-btn" data-key="1" type="button">1</button>
+          <button class="key-btn" data-key="2" type="button">2</button>
+          <button class="key-btn" data-key="3" type="button">3</button>
+          <button class="key-btn clr-key" id="clearKeyBtn" type="button">CLR</button>
+          <button class="key-btn mystery-key" id="mysteryBtn" type="button">✦ MYSTERY SYNTHESIS (1 CR) ✦</button>
+        </div>
+      </div>
+
+      <div class="delivery-chute" id="deliveryChute" role="button" tabindex="0" aria-label="Collection Chute">
+        <div class="chute-flap">
+          <span class="chute-flap-label" id="chuteHint">PUSH FLAP // COLLECTION TRAY EMPTY</span>
+        </div>
+        <div id="chuteItemSlot"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>KEYS: [A–C][1–3] CODE · [C] COIN · [ESC] CLR · [ENTER] UNWRAP</span>
+    <span>ART 3041 · ALIOU DIALLO</span>
+  </footer>
+
+  <!-- REVEAL MODAL -->
+  <div class="modal-backdrop" id="revealModal" role="dialog" aria-modal="true">
+    <div class="reveal-card">
+      <div class="reveal-eyebrow" id="revealEyebrow">SPECIMEN UNSEALED // CODE A1</div>
+      <h2 class="reveal-title" id="revealTitle">Scorpio Venom</h2>
+      <div class="reveal-frame" id="revealArtFrame"></div>
+      <div class="reveal-notes" id="revealNotes">NOTES: BLACK ORCHID · SMOKED MYRRH · OBSIDIAN</div>
+      <p class="reveal-fortune" id="revealFortune"></p>
+      <button class="btn-system" id="closeRevealBtn" type="button">STORE IN SATCHEL</button>
+    </div>
+  </div>
+
+  <!-- SATCHEL ARCHIVE MODAL -->
+  <div class="modal-backdrop" id="satchelModal" role="dialog" aria-modal="true">
+    <div class="reveal-card">
+      <div class="reveal-eyebrow">PERSONAL ARCHIVE</div>
+      <h2 class="reveal-title">Collected Artifacts</h2>
+      <div class="inventory-list" id="inventoryList"></div>
+      <button class="btn-system" id="closeSatchelBtn" type="button">CLOSE ARCHIVE</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'apothecary1999_state_v2';
+
+    /* ==========================================================================
+       1. WEB AUDIO API SYNTHESIZER
+       ========================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+      }
+
+      function playCoin() {
+        if (!enabled) return;
+        ensureCtx();
+        const now = ctx.currentTime;
+        [1318.5, 1975.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.065);
+          gain.gain.setValueAtTime(0.14, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.36);
+        });
+      }
+
+      function playBeep(freq = 640) {
+        if (!enabled) return;
+        ensureCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      function playVendCycle() {
+        if (!enabled) return;
+        ensureCtx();
+        const now = ctx.currentTime;
+        const motor = ctx.createOscillator();
+        const motorGain = ctx.createGain();
+        motor.type = 'sawtooth';
+        motor.frequency.setValueAtTime(110, now);
+        motor.frequency.linearRampToValueAtTime(150, now + 0.45);
+        motorGain.gain.setValueAtTime(0.06, now);
+        motorGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+        motor.connect(motorGain);
+        motorGain.connect(ctx.destination);
+        motor.start(now);
+        motor.stop(now + 0.52);
+
+        const thud = ctx.createOscillator();
+        const thudGain = ctx.createGain();
+        thud.type = 'triangle';
+        thud.frequency.setValueAtTime(135, now + 0.55);
+        thud.frequency.exponentialRampToValueAtTime(38, now + 0.78);
+        thudGain.gain.setValueAtTime(0.22, now + 0.55);
+        thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+        thud.connect(thudGain);
+        thudGain.connect(ctx.destination);
+        thud.start(now + 0.55);
+        thud.stop(now + 0.82);
+      }
+
+      function playFoilTear() {
+        if (!enabled) return;
+        ensureCtx();
+        const now = ctx.currentTime;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.16);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(2400, now);
+        filter.Q.setValueAtTime(1.8, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      }
+
+      function playChime() {
+        if (!enabled) return;
+        ensureCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.11, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.56);
+        });
+      }
+
+      function toggle() {
+        enabled = !enabled;
+        return enabled;
+      }
+
+      return { playCoin, playBeep, playVendCycle, playFoilTear, playChime, toggle };
+    })();
+
+    /* ==========================================================================
+       2. MULTI-LAYER GRADIENT SVG CATALOG (9 SPECIMENS + ARCHETYPE SYNTH)
+       ========================================================================== */
+    const CATALOG = [
+      {
+        code: 'A1',
+        name: 'Scorpio Venom',
+        notes: 'BLACK ORCHID · SMOKED MYRRH · OBSIDIAN',
+        fortune: 'What you refuse to chase will soon orbit your gravity. Guard your silence until the new moon.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gA1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E84A9C"/>
+              <stop offset="55%" stop-color="#C23A80"/>
+              <stop offset="100%" stop-color="#22112B"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,8 82,36 70,90 30,90 18,36" fill="#170E24" stroke="#D8DCE6" stroke-width="2"/>
+          <polygon points="50,26 71,43 62,81 38,81 29,43" fill="url(#gA1)"/>
+          <line x1="36" y1="36" x2="42" y2="74" stroke="#FFFFFF" stroke-width="1.3" opacity="0.5"/>
+          <rect x="42" y="2" width="16" height="8" fill="#D8DCE6"/>
+          <circle cx="50" cy="55" r="10" fill="none" stroke="#D8DCE6" stroke-width="1.5"/>
+          <circle cx="50" cy="55" r="3" fill="#D8DCE6"/>
+        </svg>`
+      },
+      {
+        code: 'A2',
+        name: 'Venusian Mirror',
+        notes: 'DAMASK ROSE · SILVER MERCURY · VELVET',
+        fortune: 'An unexpected admirer is studying your reflection from afar. Dress like the protagonist tonight.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="gA2" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+              <stop offset="45%" stop-color="#C23A80" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#140D21"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="40" r="28" fill="url(#gA2)" stroke="#D8DCE6" stroke-width="2.5"/>
+          <circle cx="50" cy="40" r="21" fill="none" stroke="#D8DCE6" stroke-width="1" stroke-dasharray="3 2"/>
+          <polygon points="50,23 54,36 67,40 54,44 50,57 46,44 33,40 46,36" fill="#D8DCE6"/>
+          <rect x="46" y="68" width="8" height="24" fill="#D8DCE6"/>
+          <rect x="38" y="76" width="24" height="5" fill="#E84A9C"/>
+        </svg>`
+      },
+      {
+        code: 'A3',
+        name: '1999 Cyber Chalice',
+        notes: 'CHROME NECTAR · STARLIGHT · OZONE',
+        fortune: 'A nostalgic memory holds the blueprint for your next bold creative breakthrough.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gA3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E84A9C"/>
+              <stop offset="100%" stop-color="#6A1B4D"/>
+            </linearGradient>
+          </defs>
+          <polygon points="22,18 78,18 64,54 36,54" fill="#1A132B" stroke="#D8DCE6" stroke-width="2"/>
+          <polygon points="28,30 72,30 62,50 38,50" fill="url(#gA3)"/>
+          <line x1="34" y1="22" x2="40" y2="50" stroke="#D8DCE6" stroke-width="1.4" opacity="0.6"/>
+          <rect x="47" y="54" width="6" height="26" fill="#D8DCE6"/>
+          <polygon points="30,86 70,86 62,80 38,80" fill="#D8DCE6"/>
+          <circle cx="50" cy="11" r="3.5" fill="#E84A9C"/>
+        </svg>`
+      },
+      {
+        code: 'B1',
+        name: 'Eclipse Astrolabe',
+        notes: 'COLD IRON · NIGHT JASMINE · ETHER',
+        fortune: 'Two paths converge before Friday. Choose the option that terrifies your comfort zone.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gB1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D8DCE6"/>
+              <stop offset="100%" stop-color="#C23A80"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="36" fill="#120D1F" stroke="#D8DCE6" stroke-width="2"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#E84A9C" stroke-width="2" stroke-dasharray="6 4"/>
+          <polygon points="50,10 56,50 50,90 44,50" fill="url(#gB1)"/>
+          <polygon points="10,50 50,44 90,50 50,56" fill="#C23A80"/>
+          <circle cx="50" cy="50" r="7" fill="#0B0912" stroke="#D8DCE6" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        code: 'B2',
+        name: 'Canyon Dusk Vial',
+        notes: 'DESERT SAGE · BURNT AMBER · CEDAR',
+        fortune: 'Slow down the tempo. Your best ideas arrive during unhurried afternoons.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gB2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E84A9C"/>
+              <stop offset="100%" stop-color="#581845"/>
+            </linearGradient>
+          </defs>
+          <rect x="32" y="26" width="36" height="60" fill="#171124" stroke="#D8DCE6" stroke-width="2"/>
+          <rect x="34" y="45" width="32" height="39" fill="url(#gB2)"/>
+          <circle cx="44" cy="58" r="2.5" fill="#FFFFFF" opacity="0.65"/>
+          <circle cx="56" cy="68" r="3.5" fill="#FFFFFF" opacity="0.45"/>
+          <rect x="42" y="14" width="16" height="12" fill="none" stroke="#D8DCE6" stroke-width="2"/>
+          <rect x="44" y="8" width="12" height="6" fill="#E84A9C"/>
+        </svg>`
+      },
+      {
+        code: 'B3',
+        name: 'Eighth House Key',
+        notes: 'ANTIQUE PEWTER · CLOVE · SHADOW',
+        fortune: 'A closed door was never locked—only waiting for you to stop asking permission.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gB3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#9BA1B4"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,10 68,28 50,46 32,28" fill="#191229" stroke="url(#gB3)" stroke-width="2.5"/>
+          <circle cx="50" cy="28" r="6" fill="#E84A9C"/>
+          <rect x="47" y="46" width="6" height="42" fill="url(#gB3)"/>
+          <rect x="53" y="68" width="12" height="5" fill="#D8DCE6"/>
+          <rect x="53" y="79" width="16" height="5" fill="#E84A9C"/>
+        </svg>`
+      },
+      {
+        code: 'C1',
+        name: 'Lover’s Dagger',
+        notes: 'CRIMSON WAX · BLACK TEA · STEEL',
+        fortune: 'Cut away one obligation that drains your spirit. Space creates magnetism.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gC1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#D8DCE6"/>
+              <stop offset="50%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#8C93A8"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,8 57,54 43,54" fill="url(#gC1)"/>
+          <line x1="50" y1="12" x2="50" y2="54" stroke="#0B0912" stroke-width="1.5"/>
+          <rect x="30" y="54" width="40" height="6" fill="#E84A9C" stroke="#D8DCE6" stroke-width="1"/>
+          <rect x="46" y="60" width="8" height="22" fill="#1C152E" stroke="#D8DCE6" stroke-width="1.5"/>
+          <polygon points="50,92 56,84 44,84" fill="#E84A9C"/>
+        </svg>`
+      },
+      {
+        code: 'C2',
+        name: 'Lunar Moth Seal',
+        notes: 'SILVER DUST · WHITE LOTUS · MIST',
+        fortune: 'Pay attention to symbols repeating in threes over the next forty-eight hours.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gC2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E84A9C"/>
+              <stop offset="100%" stop-color="#7A2454"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,44 14,22 22,58 46,56" fill="url(#gC2)" stroke="#D8DCE6" stroke-width="1.5"/>
+          <polygon points="50,44 86,22 78,58 54,56" fill="url(#gC2)" stroke="#D8DCE6" stroke-width="1.5"/>
+          <polygon points="46,56 26,78 44,74" fill="#1E1630" stroke="#D8DCE6" stroke-width="1.5"/>
+          <polygon points="54,56 74,78 56,74" fill="#1E1630" stroke="#D8DCE6" stroke-width="1.5"/>
+          <rect x="48" y="30" width="4" height="46" fill="#D8DCE6"/>
+          <circle cx="50" cy="26" r="4" fill="#FFFFFF"/>
+        </svg>`
+      },
+      {
+        code: 'C3',
+        name: 'Velvet Hourglass',
+        notes: 'MIDNIGHT PLUM · FRANKINCENSE · QUARTZ',
+        fortune: 'You are not behind schedule—you are right on time for the life meant for you.',
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gC3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C23A80"/>
+              <stop offset="100%" stop-color="#E84A9C"/>
+            </linearGradient>
+          </defs>
+          <rect x="26" y="12" width="48" height="5" fill="#D8DCE6"/>
+          <rect x="26" y="83" width="48" height="5" fill="#D8DCE6"/>
+          <polygon points="30,17 70,17 50,50" fill="#171124" stroke="#D8DCE6" stroke-width="1.8"/>
+          <polygon points="50,50 70,83 30,83" fill="#171124" stroke="#D8DCE6" stroke-width="1.8"/>
+          <polygon points="37,72 63,72 68,82 32,82" fill="url(#gC3)"/>
+          <line x1="50" y1="50" x2="50" y2="72" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="2 2"/>
+        </svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       3. STATE, PERSISTENCE & UI REFERENCES
+       ========================================================================== */
+    let credits = 2;
+    let codeBuffer = '';
+    let soldOutCodes = new Set();
+    let chuteItem = null;
+    let satchel = [];
+    let isBusy = false;
+
+    const vitrineGrid = document.getElementById('vitrineGrid');
+    const vitrineChassis = document.getElementById('vitrineChassis');
+    const vfdCodeDisplay = document.getElementById('vfdCodeDisplay');
+    const vfdCreditDisplay = document.getElementById('vfdCreditDisplay');
+    const vfdMessage = document.getElementById('vfdMessage');
+    const stockStatus = document.getElementById('stockStatus');
+    const deliveryChute = document.getElementById('deliveryChute');
+    const chuteHint = document.getElementById('chuteHint');
+    const chuteItemSlot = document.getElementById('chuteItemSlot');
+    const satchelCount = document.getElementById('satchelCount');
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          credits,
+          soldOut: Array.from(soldOutCodes),
+          satchel
+        }));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.credits === 'number') credits = parsed.credits;
+        if (Array.isArray(parsed.soldOut)) soldOutCodes = new Set(parsed.soldOut);
+        if (Array.isArray(parsed.satchel)) satchel = parsed.satchel;
+      } catch (_) {}
+    }
+
+    function buildSpiralCoilSVG() {
+      return `<svg class="spiral-svg" viewBox="0 0 68 18">
+        <ellipse cx="14" cy="9" rx="6" ry="7" fill="none" stroke="#D8DCE6" stroke-width="1.3" opacity="0.45"/>
+        <ellipse cx="24" cy="9" rx="6" ry="7" fill="none" stroke="#E84A9C" stroke-width="1.3" opacity="0.55"/>
+        <ellipse cx="34" cy="9" rx="6" ry="7" fill="none" stroke="#D8DCE6" stroke-width="1.3" opacity="0.45"/>
+        <ellipse cx="44" cy="9" rx="6" ry="7" fill="none" stroke="#E84A9C" stroke-width="1.3" opacity="0.55"/>
+        <ellipse cx="54" cy="9" rx="6" ry="7" fill="none" stroke="#D8DCE6" stroke-width="1.3" opacity="0.45"/>
+      </svg>`;
+    }
+
+    function updateReadout(msg) {
+      vfdCodeDisplay.textContent = `CODE: ${codeBuffer.padEnd(2, '-')}`;
+      vfdCreditDisplay.textContent = `CREDITS: ${String(credits).padStart(2, '0')}`;
+      if (msg) vfdMessage.textContent = msg;
+      const remaining = CATALOG.length - soldOutCodes.size;
+      stockStatus.textContent = `${remaining} / ${CATALOG.length} IN STOCK`;
+      satchelCount.textContent = satchel.length;
+    }
+
+    function renderVitrine() {
+      vitrineGrid.innerHTML = '';
+      CATALOG.forEach((item) => {
+        const isSoldOut = soldOutCodes.has(item.code);
+        const isSelected = codeBuffer === item.code || (codeBuffer.length === 1 && item.code.startsWith(codeBuffer));
+        const card = document.createElement('div');
+        card.className = `slot-card${isSoldOut ? ' sold-out' : ''}${isSelected && !isSoldOut ? ' selected' : ''}`;
+        card.dataset.code = item.code;
+
+        card.innerHTML = `
+          <span class="slot-code-badge">${item.code}</span>
+          <span class="slot-price-tag">1 CR</span>
+          <div class="spiral-coil-wrap">${buildSpiralCoilSVG()}</div>
+          <div class="artifact-stage">${item.svg}</div>
+          <div class="slot-label">${item.name}</div>
+          ${isSoldOut ? '<div class="sold-out-banner">DEPLETED</div>' : ''}
+        `;
+
+        card.addEventListener('click', () => {
+          if (isBusy) return;
+          if (isSoldOut) {
+            SoundFX.playBeep(220);
+            updateReadout(`SLOT ${item.code} DEPLETED. SELECT ANOTHER CODE.`);
+            return;
+          }
+          SoundFX.playBeep(720);
+          codeBuffer = item.code;
+          renderVitrine();
+          attemptDispense(item);
+        });
+
+        vitrineGrid.appendChild(card);
+      });
+    }
+
+    function attemptDispense(item) {
+      if (chuteItem) {
+        SoundFX.playBeep(240);
+        updateReadout('UNWRAP SEALED PACKET IN CHUTE FIRST.');
+        return;
+      }
+      if (credits < 1) {
+        SoundFX.playBeep(220);
+        updateReadout('0 CREDITS. INSERT COIN OR PRESS [C].');
+        return;
+      }
+
+      isBusy = true;
+      credits -= 1;
+      updateReadout(`DISPENSING [${item.code}] ${item.name.toUpperCase()}...`);
+      SoundFX.playVendCycle();
+
+      const slotEl = vitrineGrid.querySelector(`[data-code="${item.code}"]`);
+      if (slotEl) slotEl.classList.add('dispensing');
+
+      setTimeout(() => {
+        soldOutCodes.add(item.code);
+        chuteItem = item;
+        codeBuffer = '';
+        isBusy = false;
+        saveState();
+
+        renderVitrine();
+        renderChute();
+        updateReadout(`DELIVERED! CLICK FOIL PACKET OR PRESS [ENTER].`);
+
+        if (soldOutCodes.size === CATALOG.length) {
+          setTimeout(() => {
+            vitrineChassis.classList.add('shaking');
+            SoundFX.playCoin();
+            setTimeout(() => {
+              vitrineChassis.classList.remove('shaking');
+              soldOutCodes.clear();
+              saveState();
+              renderVitrine();
+              updateReadout('VAULT AUTO-RESTOCKED BY CELESTIAL MECHANISM.');
+            }, 500);
+          }, 950);
+        }
+      }, 720);
+    }
+
+    /* ==========================================================================
+       4. SMARTER ALCHEMIST MYSTERY SYNTHESIS (ARCHETYPES + BLENDED NOTES)
+       ========================================================================== */
+    function synthesizeMysteryArtifact() {
+      if (isBusy) return;
+      if (chuteItem) {
+        SoundFX.playBeep(240);
+        updateReadout('UNWRAP SEALED PACKET IN CHUTE FIRST.');
+        return;
+      }
+      if (credits < 1) {
+        SoundFX.playBeep(220);
+        updateReadout('0 CREDITS. INSERT COIN OR PRESS [C].');
+        return;
+      }
+
+      isBusy = true;
+      credits -= 1;
+      codeBuffer = '✦✦';
+      updateReadout('SYNTHESIZING ALCHEMICAL RELIC...');
+      SoundFX.playVendCycle();
+      vitrineChassis.classList.add('shaking');
+
+      const archetypes = ['Vial', 'Mirror', 'Chalice', 'Astrolabe', 'Key'];
+      const prefixes = ['Scorpio', 'Venusian', 'Midnight', 'Neon', 'Velvet', 'Eclipse'];
+      const alignments = ['VENUS IN SCORPIO · 8TH HOUSE', 'MOON IN PISCES · 12TH HOUSE', 'SUN IN CAPRICORN · 10TH HOUSE', 'MARS IN LEO · 5TH HOUSE'];
+      const fortunes = [
+        'An unexpected creative alliance will spark before the week ends.',
+        'Trust the first instinct you had at midnight—it was accurate.',
+        'Your aesthetic signature is your strongest currency right now.',
+        'Something you thought was delayed is actually aligning in your favor.'
+      ];
+
+      const archetype = archetypes[Math.floor(Math.random() * archetypes.length)];
+      const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+      const alignment = alignments[Math.floor(Math.random() * alignments.length)];
+      const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+
+      // Blend two real olfactory notes from the catalog
+      const notePool = ['BLACK ORCHID', 'SMOKED MYRRH', 'DAMASK ROSE', 'CHROME NECTAR', 'DESERT SAGE', 'FRANKINCENSE'];
+      const n1 = notePool[Math.floor(Math.random() * notePool.length)];
+      let n2 = notePool[Math.floor(Math.random() * notePool.length)];
+      if (n2 === n1) n2 = 'SILVER MERCURY';
+
+      let artInner = '';
+      if (archetype === 'Vial') {
+        artInner = `<rect x="33" y="25" width="34" height="60" fill="#161024" stroke="#D8DCE6" stroke-width="2"/>
+          <rect x="35" y="48" width="30" height="35" fill="#E84A9C" opacity="0.88"/>
+          <rect x="43" y="13" width="14" height="12" fill="none" stroke="#D8DCE6" stroke-width="2"/>`;
+      } else if (archetype === 'Mirror') {
+        artInner = `<circle cx="50" cy="40" r="27" fill="#181228" stroke="#D8DCE6" stroke-width="2.4"/>
+          <circle cx="50" cy="40" r="18" fill="none" stroke="#E84A9C" stroke-width="1.6"/>
+          <rect x="46" y="67" width="8" height="24" fill="#D8DCE6"/>`;
+      } else if (archetype === 'Chalice') {
+        artInner = `<polygon points="24,18 76,18 63,53 37,53" fill="#191229" stroke="#D8DCE6" stroke-width="2"/>
+          <polygon points="29,29 71,29 61,49 39,49" fill="#E84A9C"/>
+          <rect x="47" y="53" width="6" height="27" fill="#D8DCE6"/>
+          <rect x="32" y="80" width="36" height="6" fill="#D8DCE6"/>`;
+      } else if (archetype === 'Astrolabe') {
+        artInner = `<circle cx="50" cy="50" r="35" fill="#140F22" stroke="#D8DCE6" stroke-width="2"/>
+          <circle cx="50" cy="50" r="22" fill="none" stroke="#E84A9C" stroke-width="2" stroke-dasharray="5 3"/>
+          <polygon points="50,12 55,50 50,88 45,50" fill="#D8DCE6"/>`;
+      } else {
+        artInner = `<polygon points="50,11 66,27 50,43 34,27" fill="#1A122B" stroke="#D8DCE6" stroke-width="2.2"/>
+          <circle cx="50" cy="27" r="5.5" fill="#E84A9C"/>
+          <rect x="47" y="43" width="6" height="44" fill="#D8DCE6"/>
+          <rect x="53" y="72" width="14" height="5" fill="#E84A9C"/>`;
+      }
+
+      const customItem = {
+        code: 'MYST',
+        name: `${prefix} ${archetype}`,
+        notes: `${n1} · ${n2} · ${alignment}`,
+        fortune,
+        svg: `<svg class="art-svg" viewBox="0 0 100 100">${artInner}</svg>`
+      };
+
+      setTimeout(() => {
+        vitrineChassis.classList.remove('shaking');
+        chuteItem = customItem;
+        codeBuffer = '';
+        isBusy = false;
+        renderChute();
+        updateReadout('MYSTERY PACKET READY IN COLLECTION CHUTE.');
+      }, 720);
+    }
+
+    function renderChute() {
+      if (chuteItem) {
+        deliveryChute.classList.add('has-item');
+        chuteHint.textContent = 'CLICK FOIL PACKET TO TEAR & UNWRAP';
+        chuteItemSlot.innerHTML = `
+          <div class="foil-packet-wrap" id="foilPacketWrap">
+            <div class="foil-half left">✦ SEALED</div>
+            <div class="foil-half right">[${chuteItem.code}] ✦</div>
+          </div>
+        `;
+      } else {
+        deliveryChute.classList.remove('has-item');
+        chuteHint.textContent = 'PUSH FLAP // COLLECTION TRAY EMPTY';
+        chuteItemSlot.innerHTML = '';
+      }
+    }
+
+    function unwrapChuteItem() {
+      if (!chuteItem) {
+        SoundFX.playBeep(300);
+        return;
+      }
+      const packetEl = document.getElementById('foilPacketWrap');
+      SoundFX.playFoilTear();
+      if (packetEl) packetEl.classList.add('tearing');
+
+      const item = chuteItem;
+      chuteItem = null;
+
+      setTimeout(() => {
+        SoundFX.playChime();
+        satchel.push(item);
+        saveState();
+        renderChute();
+        updateReadout(`UNSEALED: ${item.name.toUpperCase()}.`);
+
+        document.getElementById('revealEyebrow').textContent = `SPECIMEN UNSEALED // CODE ${item.code}`;
+        document.getElementById('revealTitle').textContent = item.name;
+        document.getElementById('revealArtFrame').innerHTML = item.svg;
+        document.getElementById('revealNotes').textContent = `NOTES: ${item.notes}`;
+        document.getElementById('revealFortune').textContent = `“${item.fortune}”`;
+        document.getElementById('revealModal').classList.add('open');
+      }, 360);
+    }
+
+    function clearBuffer() {
+      SoundFX.playBeep(480);
+      codeBuffer = '';
+      renderVitrine();
+      updateReadout('INPUT CLEARED. READY FOR CODE.');
+    }
+
+    function insertCoin() {
+      SoundFX.playCoin();
+      credits += 1;
+      saveState();
+      updateReadout('ASTRAL COIN ACCEPTED. SELECT SPECIMEN.');
+    }
+
+    /* ==========================================================================
+       5. EVENT LISTENERS + PHYSICAL KEYBOARD SHORTCUTS
+       ========================================================================== */
+    document.getElementById('insertCoinBtn').addEventListener('click', insertCoin);
+    document.getElementById('clearKeyBtn').addEventListener('click', clearBuffer);
+    document.getElementById('mysteryBtn').addEventListener('click', synthesizeMysteryArtifact);
+    deliveryChute.addEventListener('click', unwrapChuteItem);
+
+    document.querySelectorAll('.key-btn[data-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isBusy) return;
+        const key = btn.dataset.key;
+        SoundFX.playBeep(660);
+
+        if (['A', 'B', 'C'].includes(key)) {
+          codeBuffer = key;
+          renderVitrine();
+          updateReadout(`ROW ${key} SELECTED. ENTER COLUMN (1–3).`);
+        } else if (['1', '2', '3'].includes(key)) {
+          if (codeBuffer.length === 1 && ['A', 'B', 'C'].includes(codeBuffer)) {
+            codeBuffer += key;
+            renderVitrine();
+            const match = CATALOG.find((c) => c.code === codeBuffer);
+            if (match) {
+              if (soldOutCodes.has(match.code)) {
+                SoundFX.playBeep(220);
+                updateReadout(`SLOT ${match.code} DEPLETED.`);
+                codeBuffer = '';
+                renderVitrine();
+              } else {
+                attemptDispense(match);
+              }
+            }
+          } else {
+            updateReadout('PRESS ROW LETTER (A, B, OR C) FIRST.');
+          }
+        }
+      });
+    });
+
+    document.getElementById('closeRevealBtn').addEventListener('click', () => {
+      SoundFX.playBeep(580);
+      document.getElementById('revealModal').classList.remove('open');
+    });
+
+    document.getElementById('satchelBtn').addEventListener('click', () => {
+      SoundFX.playBeep(620);
+      const list = document.getElementById('inventoryList');
+      if (satchel.length === 0) {
+        list.innerHTML = '<p style="grid-column: span 2; font-size: 0.72rem; color: var(--silver-dim);">Your satchel is empty. Vend a specimen first.</p>';
+      } else {
+        list.innerHTML = satchel.map((item) => `
+          <div class="inv-item">
+            ${item.svg}
+            <div>
+              <div class="inv-item-code">[${item.code}]</div>
+              <div class="inv-item-title">${item.name}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('satchelModal').classList.add('open');
+    });
+
+    document.getElementById('closeSatchelBtn').addEventListener('click', () => {
+      SoundFX.playBeep(520);
+      document.getElementById('satchelModal').classList.remove('open');
+    });
+
+    document.getElementById('restockBtn').addEventListener('click', () => {
+      if (isBusy) return;
+      SoundFX.playCoin();
+      vitrineChassis.classList.add('shaking');
+      soldOutCodes.clear();
+      satchel = [];
+      credits = 2;
+      codeBuffer = '';
+      saveState();
+      renderVitrine();
+      updateReadout('MACHINE RESTOCKED & SATCHEL RESET (2 CREDITS).');
+      setTimeout(() => vitrineChassis.classList.remove('shaking'), 450);
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', (e) => {
+      const isOn = SoundFX.toggle();
+      e.target.textContent = `Audio: ${isOn ? 'ON' : 'OFF'}`;
+      e.target.classList.toggle('active', isOn);
+    });
+
+    // Keyboard shortcuts: A-C, 1-3, C for coin, Escape to clear, Enter to unwrap
+    window.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toUpperCase();
+      if (['A', 'B', 'C', '1', '2', '3'].includes(k)) {
+        if (k === 'C' && codeBuffer.length === 0) {
+          insertCoin();
+          return;
+        }
+        const btn = document.querySelector(`.key-btn[data-key="${k}"]`);
+        if (btn) btn.click();
+      } else if (e.key === 'Escape') {
+        document.getElementById('revealModal').classList.remove('open');
+        document.getElementById('satchelModal').classList.remove('open');
+        clearBuffer();
+      } else if (e.key === 'Enter' && chuteItem) {
+        unwrapChuteItem();
+      }
+    });
+
+    /* ==========================================================================
+       6. STARFIELD CANVAS
+       ========================================================================== */
+    (function initStarfield() {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: 115 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.3,
+          vy: Math.random() * 0.22 + 0.05,
+          pink: Math.random() > 0.78,
+          alpha: Math.random() * 0.65 + 0.2
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.y -= s.vy;
+          if (s.y < 0) {
+            s.y = canvas.height;
+            s.x = Math.random() * canvas.width;
+          }
+          ctx.fillStyle = s.pink
+            ? `rgba(232, 74, 156, ${s.alpha})`
+            : `rgba(216, 220, 230, ${s.alpha})`;
+          ctx.fillRect(s.x, s.y, s.r * 1.6, s.r * 1.6);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+
+    loadState();
+    renderVitrine();
+    renderChute();
+    updateReadout();
+  </script>
+</body>
+</html>
