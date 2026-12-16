@@ -1,4 +1,4 @@
-index_html = """<!DOCTYPE html>
+cleaned_index_html = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -244,8 +244,6 @@ index_html = """<!DOCTYPE html>
     <!-- Section 2: Generative Tools, Sequences & Course Work -->
     <h2 class="section-heading">Tools, Sequences &amp; Course Work</h2>
     <div class="assignment-grid">
-      <a class="assignment-card" href="#">01 Custom Instructions</a>
-      <a class="assignment-card" href="#">02 A Style Guide for Your AI</a>
       <a class="assignment-card" href="vending-machine.html">03 Design a ___: Apothecary 1999</a>
       <a class="assignment-card" href="#">04 Commute Story</a>
       <a class="assignment-card" href="#">06 Experimental AI Interface</a>
@@ -334,6 +332,6 @@ index_html = """<!DOCTYPE html>
 """
 
 with open("index.html", "w", encoding="utf-8") as f:
-    f.write(index_html)
+    f.write(cleaned_index_html)
 
-print("Updated index.html successfully.")
+print("Updated index.html with Custom Instructions and Style Guide removed.")
