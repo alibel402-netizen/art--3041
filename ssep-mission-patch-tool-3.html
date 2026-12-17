@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSEP Mission Patch Generator v3 — Prism of Discovery</title>
+
+  <!-- Typography: UnifrakturCook for Headings, Cinzel Decorative for Body & Telemetry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-black: #0B0912;
+      --surface-dark: #130E21;
+      --silver: #D8DCE6;
+      --dark-pink: #C23A80;
+      --gold-accent: #E8C372;
+      --violet-accent: #9D4EDD;
+      --cyan-accent: #4CC9F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--silver);
+      font-family: 'Cinzel Decorative', serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    #bg-stars {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(11, 9, 18, 0.55) 0%, rgba(11, 9, 18, 0.96) 100%),
+                  radial-gradient(circle at center, #261738 0%, #0B0912 80%);
+      border-bottom: 2px solid var(--dark-pink);
+    }
+
+    .author-badge {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: var(--silver);
+      text-transform: uppercase;
+    }
+
+    .hero-nav {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-family: 'UnifrakturCook', cursive;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      color: var(--silver);
+      text-shadow: 0 0 16px rgba(194, 58, 128, 0.75);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.76rem, 1.8vw, 0.98rem);
+      color: var(--dark-pink);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr 330px;
+      gap: 22px;
+      padding: 28px 24px;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .panel {
+      background: rgba(11, 9, 18, 0.92);
+      border: 2px solid rgba(194, 58, 128, 0.58);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      font-family: 'UnifrakturCook', cursive;
+      font-size: 1.65rem;
+      color: var(--silver);
+      border-bottom: 1px solid var(--dark-pink);
+      padding-bottom: 6px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--silver);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-value {
+      color: var(--dark-pink);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1d182b;
+      border: 1px solid rgba(216, 220, 230, 0.35);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      background: var(--dark-pink);
+      cursor: pointer;
+      border: 1px solid var(--silver);
+    }
+
+    input[type="text"], textarea, input[type="file"] {
+      width: 100%;
+      background: #13101c;
+      border: 1px solid rgba(216, 220, 230, 0.35);
+      color: var(--silver);
+      font-family: 'Cinzel Decorative', serif;
+      padding: 8px 10px;
+      font-size: 0.72rem;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .swatch {
+      flex: 1;
+      height: 18px;
+      border: 1px solid rgba(216, 220, 230, 0.45);
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 6px 8px;
+      background: #13101c;
+      border: 1px solid rgba(216, 220, 230, 0.22);
+      cursor: pointer;
+    }
+
+    .toggle-item input {
+      accent-color: var(--dark-pink);
+      width: 14px;
+      height: 14px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      text-align: center;
+      background: transparent;
+      color: var(--silver);
+      border: 2px solid var(--dark-pink);
+      padding: 9px 12px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 200ms ease;
+    }
+
+    .action-btn:hover,
+    .action-btn.active {
+      background: var(--dark-pink);
+      color: var(--bg-black);
+    }
+
+    .action-btn.secondary {
+      border-color: var(--silver);
+    }
+
+    .action-btn.secondary:hover {
+      background: var(--silver);
+      color: var(--bg-black);
+    }
+
+    .action-btn.small {
+      padding: 6px 10px;
+      font-size: 0.66rem;
+    }
+
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .canvas-container {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      border: 2px solid var(--dark-pink);
+      box-shadow: 0 0 32px rgba(194, 58, 128, 0.32);
+      background: var(--bg-black);
+    }
+
+    #patch-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .status-line {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--cyan-accent);
+      text-transform: uppercase;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    .button-grid {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .sheet-section {
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto 36px auto;
+      padding: 0 24px;
+    }
+
+    .sheet-panel {
+      border: 2px solid var(--dark-pink);
+      background: rgba(11, 9, 18, 0.94);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #sheet-canvas {
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      border: 1px solid rgba(216, 220, 230, 0.35);
+    }
+
+    .info-card {
+      background: #13101c;
+      border-left: 2px solid var(--dark-pink);
+      padding: 10px 12px;
+      font-size: 0.7rem;
+      line-height: 1.6;
+      color: rgba(216, 220, 230, 0.9);
+    }
+
+    @media (max-width: 980px) {
+      .hero-nav { display: none; }
+      .main-grid { grid-template-columns: 1fr; }
+      .button-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-stars"></canvas>
+
+  <div class="app-wrapper">
+    <header class="hero">
+      <div class="author-badge">Aliou Diallo · ART 3041</div>
+      <div class="hero-nav">
+        <a href="index.html" class="action-btn small secondary">Index</a>
+        <a href="ssep-mission-patch-tool-1.html" class="action-btn small secondary">v1</a>
+        <a href="ssep-mission-patch-tool-2.html" class="action-btn small secondary">v2</a>
+      </div>
+      <h1 class="hero-title">Prism of Discovery v3</h1>
+      <p class="hero-subtitle">Full-Bleed Square Patch · Faceted Quartz Pyramid · Stitched Embroidery Mode</p>
+    </header>
+
+    <main class="main-grid">
+      <!-- Column 1: Upload + Modes + Locks -->
+      <section class="panel">
+        <h2 class="panel-header">1 · Upload &amp; Mode</h2>
+
+        <div class="control-group">
+          <label class="control-label" for="input-patch-upload">Upload Reference Patch</label>
+          <input type="file" id="input-patch-upload" accept="image/*">
+          <div class="swatch-row" id="swatch-row" aria-label="Extracted color palette">
+            <div class="swatch" style="background:#4CC9F0"></div>
+            <div class="swatch" style="background:#9D4EDD"></div>
+            <div class="swatch" style="background:#C23A80"></div>
+            <div class="swatch" style="background:#E8C372"></div>
+            <div class="swatch" style="background:#D8DCE6"></div>
+          </div>
+          <button type="button" class="action-btn small secondary" id="btn-clear-upload">Reset Palette</button>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Visual Modes</span>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <span>Embroidery Mode (Stitch)</span>
+              <input type="checkbox" id="toggle-embroidery">
+            </label>
+            <label class="toggle-item">
+              <span>Rainbow Ribbon Beams</span>
+              <input type="checkbox" id="toggle-ribbons" checked>
+            </label>
+            <label class="toggle-item">
+              <span>Horizon Perspective Grid</span>
+              <input type="checkbox" id="toggle-grid" checked>
+            </label>
+            <label class="toggle-item">
+              <span>Orbiting Ringed Planet</span>
+              <input type="checkbox" id="toggle-planet" checked>
+            </label>
+            <label class="toggle-item">
+              <span>CRT Scanlines Overlay</span>
+              <input type="checkbox" id="toggle-scanlines">
+            </label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Lock Parts While Randomizing</span>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <span>Lock Prism Geometry</span>
+              <input type="checkbox" id="lock-prism">
+            </label>
+            <label class="toggle-item">
+              <span>Lock Spectral Rays</span>
+              <input type="checkbox" id="lock-rays">
+            </label>
+            <label class="toggle-item">
+              <span>Lock Color Palette</span>
+              <input type="checkbox" id="lock-palette">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 2: Patch Viewport & Exports -->
+      <section class="panel stage-panel">
+        <h2 class="panel-header">Patch Viewport</h2>
+        <div class="canvas-container">
+          <canvas id="patch-canvas" width="1000" height="1000"></canvas>
+        </div>
+        <div class="status-line" id="status-line">Ready · 3.5″ × 3.5″ Full-Bleed Matrix (1000 × 1000 px)</div>
+
+        <div class="button-grid">
+          <button type="button" class="action-btn active" id="btn-animate">Pause Motion</button>
+          <button type="button" class="action-btn" id="btn-randomize">Randomize Unlocked</button>
+          <button type="button" class="action-btn secondary" id="btn-export-png">Export PNG</button>
+          <button type="button" class="action-btn secondary" id="btn-export-webm">Export Video (WebM)</button>
+          <button type="button" class="action-btn" id="btn-generate-sheet">Generate 9-Patch Sheet</button>
+          <button type="button" class="action-btn secondary" id="btn-export-sheet">Download 9-Sheet PNG</button>
+        </div>
+      </section>
+
+      <!-- Column 3: Geometry & Rays -->
+      <section class="panel">
+        <h2 class="panel-header">2 · Prism &amp; Rays</h2>
+
+        <div class="control-group">
+          <label class="control-label" for="param-base-width">
+            Pyramid Base Span <span class="control-value" id="val-base-width">370px</span>
+          </label>
+          <input type="range" id="param-base-width" min="240" max="480" value="370">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-height">
+            Pyramid Apex Height <span class="control-value" id="val-height">320px</span>
+          </label>
+          <input type="range" id="param-height" min="180" max="420" value="320">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-skew">
+            Perspective Azimuth <span class="control-value" id="val-skew">20°</span>
+          </label>
+          <input type="range" id="param-skew" min="-45" max="45" value="20">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-ray-count">
+            Refracted Word Streams <span class="control-value" id="val-ray-count">7</span>
+          </label>
+          <input type="range" id="param-ray-count" min="3" max="12" value="7">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-ray-fan">
+            Spectral Fan Spread <span class="control-value" id="val-ray-fan">68°</span>
+          </label>
+          <input type="range" id="param-ray-fan" min="25" max="110" value="68">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-keywords">Spectral Ray Vocabulary</label>
+          <textarea id="input-keywords" rows="2">DISCOVERY, BARUCH, MICROGRAVITY, REFRACTION, SSEP-2027, COSMOS</textarea>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-title">Top Header Banner</label>
+          <input type="text" id="input-title" value="BARUCH COLLEGE · SSEP MISSION · SPRING 2027">
+        </div>
+
+        <div class="info-card">
+          <strong>Design Update:</strong> Removed the circular ring so the faceted quartz pyramid, rainbow ribbon beams, and orbiting ringed planet breathe across the full square emblem like a 1970s space-rock poster.
+        </div>
+      </section>
+    </main>
+
+    <!-- 9-Variation Contact Sheet -->
+    <section class="sheet-section">
+      <div class="sheet-panel">
+        <h2 class="panel-header">9-Variation Contact Sheet (3 × 3 Grid)</h2>
+        <canvas id="sheet-canvas" width="960" height="960"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Background Starfield
+    const bgCanvas = document.getElementById('bg-stars');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgW = bgCanvas.width = window.innerWidth;
+    let bgH = bgCanvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      bgW = bgCanvas.width = window.innerWidth;
+      bgH = bgCanvas.height = window.innerHeight;
+    });
+    const bgStars = Array.from({ length: 130 }, () => ({
+      x: Math.random() * bgW,
+      y: Math.random() * bgH,
+      r: Math.random() * 1.4 + 0.4,
+      vy: -(Math.random() * 1.6 + 0.6),
+      a: Math.random() * 0.7 + 0.2
+    }));
+    function drawBgStars() {
+      bgCtx.clearRect(0, 0, bgW, bgH);
+      for (const s of bgStars) {
+        bgCtx.fillStyle = s.a > 0.65 ? '#C23A80' : '#D8DCE6';
+        bgCtx.globalAlpha = s.a;
+        bgCtx.fillRect(s.x, s.y, s.r * 1.6, s.r * 1.6);
+        s.y += s.vy;
+        if (s.y < 0) { s.y = bgH; s.x = Math.random() * bgW; }
+      }
+      requestAnimationFrame(drawBgStars);
+    }
+    requestAnimationFrame(drawBgStars);
+
+    // Core State & Palette
+    const DEFAULT_PALETTE = ['#4CC9F0', '#9D4EDD', '#C23A80', '#E8C372', '#D8DCE6'];
+    let activePalette = [...DEFAULT_PALETTE];
+    let currentSeed = 2027;
+    let isAnimating = true;
+    let animTime = 0;
+
+    const canvas = document.getElementById('patch-canvas');
+    const ctx = canvas.getContext('2d');
+    const sheetCanvas = document.getElementById('sheet-canvas');
+    const sheetCtx = sheetCanvas.getContext('2d');
+    const statusLine = document.getElementById('status-line');
+
+    const el = {
+      upload: document.getElementById('input-patch-upload'),
+      clearUpload: document.getElementById('btn-clear-upload'),
+      swatchRow: document.getElementById('swatch-row'),
+      embroidery: document.getElementById('toggle-embroidery'),
+      ribbons: document.getElementById('toggle-ribbons'),
+      grid: document.getElementById('toggle-grid'),
+      planet: document.getElementById('toggle-planet'),
+      scanlines: document.getElementById('toggle-scanlines'),
+      lockPrism: document.getElementById('lock-prism'),
+      lockRays: document.getElementById('lock-rays'),
+      lockPalette: document.getElementById('lock-palette'),
+      baseWidth: document.getElementById('param-base-width'),
+      height: document.getElementById('param-height'),
+      skew: document.getElementById('param-skew'),
+      rayCount: document.getElementById('param-ray-count'),
+      rayFan: document.getElementById('param-ray-fan'),
+      keywords: document.getElementById('input-keywords'),
+      title: document.getElementById('input-title'),
+      btnAnimate: document.getElementById('btn-animate'),
+      btnRandomize: document.getElementById('btn-randomize'),
+      btnExportPng: document.getElementById('btn-export-png'),
+      btnExportWebm: document.getElementById('btn-export-webm'),
+      btnGenSheet: document.getElementById('btn-generate-sheet'),
+      btnExportSheet: document.getElementById('btn-export-sheet')
+    };
+
+    function updateSwatches() {
+      el.swatchRow.innerHTML = activePalette.map(c => `<div class="swatch" style="background:${c}"></div>`).join('');
+    }
+
+    function updateReadouts() {
+      document.getElementById('val-base-width').textContent = `${el.baseWidth.value}px`;
+      document.getElementById('val-height').textContent = `${el.height.value}px`;
+      document.getElementById('val-skew').textContent = `${el.skew.value}°`;
+      document.getElementById('val-ray-count').textContent = el.rayCount.value;
+      document.getElementById('val-ray-fan').textContent = `${el.rayFan.value}°`;
+    }
+
+    // Upload Image -> Sample 5 Dominant Colors
+    el.upload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        if (!el.lockPalette.checked) {
+          const sample = document.createElement('canvas');
+          sample.width = 40; sample.height = 40;
+          const sctx = sample.getContext('2d');
+          sctx.drawImage(img, 0, 0, 40, 40);
+          const data = sctx.getImageData(0, 0, 40, 40).data;
+          const coords = [[8, 8], [32, 8], [20, 20], [8, 32], [32, 32]];
+          activePalette = coords.map(([x, y]) => {
+            const idx = (y * 40 + x) * 4;
+            return `rgb(${data[idx]}, ${data[idx + 1]}, ${data[idx + 2]})`;
+          });
+          updateSwatches();
+        }
+        if (!el.lockPrism.checked) {
+          el.skew.value = String((img.width % 46) - 23);
+        }
+        statusLine.textContent = `Loaded reference: ${file.name}`;
+        updateReadouts();
+        renderPatchToContext(ctx, 1000, getCurrentConfig(), animTime);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    el.clearUpload.addEventListener('click', () => {
+      activePalette = [...DEFAULT_PALETTE];
+      updateSwatches();
+      el.upload.value = '';
+      statusLine.textContent = 'Palette reset to default Celestial Gothic spectrum.';
+      renderPatchToContext(ctx, 1000, getCurrentConfig(), animTime);
+    });
+
+    function getCurrentConfig(overrides = {}) {
+      return {
+        seed: currentSeed,
+        baseWidth: parseFloat(el.baseWidth.value),
+        height: parseFloat(el.height.value),
+        skew: parseFloat(el.skew.value),
+        rayCount: parseInt(el.rayCount.value, 10),
+        rayFan: parseFloat(el.rayFan.value),
+        embroidery: el.embroidery.checked,
+        ribbons: el.ribbons.checked,
+        grid: el.grid.checked,
+        planet: el.planet.checked,
+        scanlines: el.scanlines.checked,
+        palette: [...activePalette],
+        keywords: el.keywords.value.split(',').map(s => s.trim()).filter(Boolean),
+        title: el.title.value.trim() || 'BARUCH COLLEGE · SSEP MISSION · SPRING 2027',
+        ...overrides
+      };
+    }
+
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Draw a crisp 4-point star sparkle
+    function drawSparkle(c, x, y, r, color) {
+      c.save();
+      c.translate(x, y);
+      c.fillStyle = color;
+      c.beginPath();
+      c.moveTo(0, -r);
+      c.quadraticCurveTo(0, 0, r, 0);
+      c.quadraticCurveTo(0, 0, 0, r);
+      c.quadraticCurveTo(0, 0, -r, 0);
+      c.quadraticCurveTo(0, 0, 0, -r);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+
+    // Main Reusable Full-Bleed Square Patch Renderer (NO center circle!)
+    function renderPatchToContext(c, size, cfg, t) {
+      const scale = size / 1000;
+      c.save();
+      c.scale(scale, scale);
+
+      const W = 1000, H = 1000, cx = 500, cy = 500;
+      const lineMul = cfg.embroidery ? 2.0 : 1.0;
+      const pal = cfg.embroidery ? cfg.palette.slice(0, 4) : cfg.palette;
+
+      // Deep Space Gradient Field
+      const bg = c.createRadialGradient(cx, cy - 60, 40, cx, cy, 720);
+      bg.addColorStop(0, '#231336');
+      bg.addColorStop(0.55, '#0F0A1B');
+      bg.addColorStop(1, '#07050C');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      // Full-Bleed Twinkling Starfield + Sparkles
+      const rng = createRng(cfg.seed);
+      for (let i = 0; i < 150; i++) {
+        const sx = 60 + rng() * (W - 120);
+        const sy = 90 + rng() * (H - 180);
+        const twinkle = 0.35 + 0.65 * Math.sin(t * 1.9 + i);
+        c.globalAlpha = twinkle;
+        if (i % 18 === 0) {
+          drawSparkle(c, sx, sy, cfg.embroidery ? 12 : 9, i % 36 === 0 ? (pal[3] || '#E8C372') : '#D8DCE6');
+        } else {
+          c.fillStyle = i % 5 === 0 ? pal[0] : (i % 7 === 0 ? (pal[2] || '#C23A80') : '#D8DCE6');
+          const sr = cfg.embroidery ? 3.2 : (rng() * 1.9 + 0.6);
+          c.beginPath();
+          c.arc(sx, sy, sr, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+      c.globalAlpha = 1;
+
+      // Subtle Retro-Future Perspective Horizon Grid across bottom half
+      if (cfg.grid) {
+        c.save();
+        const horizonY = 605;
+        c.strokeStyle = pal[0] || '#4CC9F0';
+        c.globalAlpha = cfg.embroidery ? 0.55 : 0.3;
+        c.lineWidth = 1.4 * lineMul;
+        const scroll = (t * 16) % 30;
+        for (let i = 0; i < 8; i++) {
+          const tt = i / 7;
+          const y = horizonY + Math.pow(tt, 1.55) * 320 + scroll * 0.25;
+          if (y < H - 56) {
+            c.beginPath(); c.moveTo(46, y); c.lineTo(W - 46, y); c.stroke();
+          }
+        }
+        c.strokeStyle = pal[2] || '#C23A80';
+        for (let i = -8; i <= 8; i++) {
+          c.beginPath();
+          c.moveTo(cx + i * 38, horizonY);
+          c.lineTo(cx + i * 165, H - 56);
+          c.stroke();
+        }
+        c.restore();
+      }
+
+      // Orbiting Ringed Planet (Upper Left Background)
+      if (cfg.planet) {
+        const px = 225 + Math.sin(t * 0.55) * 28;
+        const py = 260 + Math.cos(t * 0.4) * 14;
+        const pr = 64;
+        c.save();
+        c.translate(px, py);
+        c.rotate(-0.28);
+
+        // Back ring
+        c.strokeStyle = pal[0] || '#4CC9F0';
+        c.lineWidth = 4 * lineMul;
+        c.beginPath();
+        c.ellipse(0, 0, pr * 1.95, pr * 0.4, 0, Math.PI, Math.PI * 2);
+        c.stroke();
+
+        // Planet sphere
+        const pGrad = c.createRadialGradient(-pr * 0.35, -pr * 0.35, 6, 0, 0, pr);
+        pGrad.addColorStop(0, pal[3] || '#E8C372');
+        pGrad.addColorStop(0.45, pal[2] || '#C23A80');
+        pGrad.addColorStop(1, '#120C20');
+        c.fillStyle = pGrad;
+        c.beginPath();
+        c.arc(0, 0, pr, 0, Math.PI * 2);
+        c.fill();
+
+        // Front ring
+        c.strokeStyle = pal[3] || '#E8C372';
+        c.lineWidth = 3.5 * lineMul;
+        c.beginPath();
+        c.ellipse(0, 0, pr * 1.95, pr * 0.4, 0, 0, Math.PI);
+        c.stroke();
+        c.restore();
+      }
+
+      // --- PRETTIER, FACETED QUARTZ EGYPTIAN PYRAMID ---
+      const skewRad = (cfg.skew * Math.PI) / 180;
+      const bob = Math.sin(t * 1.35) * 7;
+      const baseY = 585 + bob;
+      const apex = { x: cx + Math.sin(skewRad) * 28, y: baseY - cfg.height };
+      const front = { x: cx + Math.sin(skewRad) * 62, y: baseY + cfg.baseWidth * 0.22 };
+      const left = { x: cx - cfg.baseWidth * 0.56, y: baseY - cfg.baseWidth * 0.04 };
+      const right = { x: cx + cfg.baseWidth * 0.56, y: baseY - cfg.baseWidth * 0.08 };
+      const back = { x: cx - Math.sin(skewRad) * 38, y: baseY - cfg.baseWidth * 0.24 };
+
+      // 1. Incoming White/Silver Laser Beam hitting left facet
+      const entry = { x: (left.x + apex.x) * 0.52, y: (left.y + apex.y) * 0.52 };
+      c.save();
+      c.strokeStyle = '#FFFFFF';
+      c.lineWidth = 4 * lineMul;
+      c.shadowColor = '#D8DCE6';
+      c.shadowBlur = 16;
+      c.beginPath();
+      c.moveTo(46, 390);
+      c.lineTo(entry.x, entry.y);
+      c.stroke();
+      c.restore();
+
+      // 2. Soft Spectral Halo behind the pyramid
+      c.save();
+      const halo = c.createRadialGradient(cx, apex.y + cfg.height * 0.48, 20, cx, apex.y + cfg.height * 0.48, cfg.baseWidth * 0.9);
+      halo.addColorStop(0, 'rgba(194, 58, 128, 0.36)');
+      halo.addColorStop(0.5, 'rgba(157, 78, 221, 0.16)');
+      halo.addColorStop(1, 'rgba(11, 9, 18, 0)');
+      c.fillStyle = halo;
+      c.fillRect(0, 0, W, H);
+      c.restore();
+
+      // 3. Base Shadow Platform
+      c.fillStyle = 'rgba(10, 6, 18, 0.78)';
+      c.beginPath();
+      c.moveTo(left.x, left.y); c.lineTo(front.x, front.y);
+      c.lineTo(right.x, right.y); c.lineTo(back.x, back.y);
+      c.closePath(); c.fill();
+
+      // 4. Spectral Word Rays Exiting Right Facet (layered behind front bevel edges)
+      const exit = { x: (front.x + right.x) * 0.5 + 4, y: (front.y + right.y) * 0.5 - 32 };
+      const startDeg = -6 - cfg.rayFan / 2;
+      const step = cfg.rayCount > 1 ? cfg.rayFan / (cfg.rayCount - 1) : 0;
+      c.font = `700 ${cfg.embroidery ? 16 : 13}px 'Cinzel Decorative', serif`;
+
+      for (let i = 0; i < cfg.rayCount; i++) {
+        const ang = ((startDeg + i * step + Math.sin(t + i) * 1.1) * Math.PI) / 180;
+        const col = pal[i % pal.length];
+        const word = cfg.keywords[i % cfg.keywords.length] || 'DISCOVERY';
+        c.save();
+        c.translate(exit.x, exit.y);
+        c.rotate(ang);
+        if (cfg.ribbons) {
+          const rGrad = c.createLinearGradient(0, 0, 440, 0);
+          rGrad.addColorStop(0, col);
+          rGrad.addColorStop(1, 'rgba(11, 9, 18, 0)');
+          c.fillStyle = rGrad;
+          c.globalAlpha = cfg.embroidery ? 0.65 : 0.34;
+          c.fillRect(0, -10, 440, 20);
+        }
+        c.globalAlpha = 0.9;
+        c.strokeStyle = col;
+        c.lineWidth = 1.6 * lineMul;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(440, 0); c.stroke();
+        c.fillStyle = '#FFFFFF';
+        c.fillText(` » ${word}`, 20, 5);
+        c.restore();
+      }
+
+      // 5. Left Quartz Facet (luminous cyan -> pink -> gold)
+      c.beginPath();
+      c.moveTo(apex.x, apex.y); c.lineTo(left.x, left.y); c.lineTo(front.x, front.y);
+      c.closePath();
+      const lGrad = c.createLinearGradient(left.x, left.y, apex.x, apex.y);
+      lGrad.addColorStop(0, pal[0] || '#4CC9F0');
+      lGrad.addColorStop(0.5, pal[2] || '#C23A80');
+      lGrad.addColorStop(1, pal[3] || '#E8C372');
+      c.globalAlpha = cfg.embroidery ? 0.9 : 0.72;
+      c.fillStyle = lGrad;
+      c.fill();
+
+      // 6. Right Quartz Facet (pink -> violet -> deep indigo)
+      c.beginPath();
+      c.moveTo(apex.x, apex.y); c.lineTo(front.x, front.y); c.lineTo(right.x, right.y);
+      c.closePath();
+      const rGrad = c.createLinearGradient(front.x, front.y, right.x, right.y);
+      rGrad.addColorStop(0, pal[2] || '#C23A80');
+      rGrad.addColorStop(0.55, pal[1] || '#9D4EDD');
+      rGrad.addColorStop(1, '#1A112F');
+      c.globalAlpha = cfg.embroidery ? 0.9 : 0.78;
+      c.fillStyle = rGrad;
+      c.fill();
+      c.globalAlpha = 1;
+
+      // 7. Internal Refractive Facet Lines & Floating Star Core
+      c.save();
+      c.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      c.lineWidth = 1.6 * lineMul;
+      c.beginPath();
+      c.moveTo(entry.x, entry.y);
+      c.lineTo(exit.x, exit.y);
+      c.stroke();
+
+      c.setLineDash([6, 6]);
+      c.strokeStyle = 'rgba(216, 220, 230, 0.45)';
+      c.beginPath();
+      c.moveTo(left.x, left.y); c.lineTo(back.x, back.y); c.lineTo(right.x, right.y);
+      c.moveTo(back.x, back.y); c.lineTo(apex.x, apex.y);
+      c.stroke();
+      c.restore();
+
+      // 8. Crisp Outer Wireframe Edges (dashed stitch look in Embroidery Mode)
+      c.save();
+      c.strokeStyle = '#FFFFFF';
+      c.lineWidth = 4 * lineMul;
+      c.lineJoin = 'round';
+      if (cfg.embroidery) c.setLineDash([12, 5]);
+      else { c.shadowColor = pal[2] || '#C23A80'; c.shadowBlur = 14; }
+      c.beginPath();
+      c.moveTo(left.x, left.y); c.lineTo(front.x, front.y); c.lineTo(right.x, right.y);
+      c.moveTo(left.x, left.y); c.lineTo(apex.x, apex.y);
+      c.moveTo(right.x, right.y); c.lineTo(apex.x, apex.y);
+      c.stroke();
+
+      // Center luminous ridge
+      c.lineWidth = 5 * lineMul;
+      c.beginPath();
+      c.moveTo(front.x, front.y); c.lineTo(apex.x, apex.y);
+      c.stroke();
+      c.restore();
+
+      // 9. Brilliant Starflare at the Pyramid Apex
+      c.save();
+      c.shadowColor = '#FFFFFF';
+      c.shadowBlur = 22;
+      drawSparkle(c, apex.x, apex.y, 26, '#FFFFFF');
+      c.restore();
+
+      // Square Emblem Borders (with stitch dashes in Embroidery Mode)
+      c.save();
+      c.strokeStyle = pal[2] || '#C23A80';
+      c.lineWidth = 5 * lineMul;
+      if (cfg.embroidery) c.setLineDash([14, 6]);
+      c.strokeRect(24, 24, W - 48, H - 48);
+
+      c.strokeStyle = pal[4] || '#D8DCE6';
+      c.lineWidth = 2 * lineMul;
+      c.setLineDash([]);
+      c.strokeRect(42, 42, W - 84, H - 84);
+      c.restore();
+
+      // Top Header Banner (Straight, clean architectural typography)
+      c.font = "700 18px 'Cinzel Decorative', serif";
+      c.fillStyle = '#D8DCE6';
+      c.textAlign = 'center';
+      c.fillText(cfg.title, cx, 92);
+
+      c.strokeStyle = pal[2] || '#C23A80';
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(140, 114); c.lineTo(W - 140, 114); c.stroke();
+
+      // Bottom Title
+      c.save();
+      c.font = "700 58px 'UnifrakturCook', cursive";
+      c.fillStyle = '#D8DCE6';
+      c.shadowColor = pal[2] || '#C23A80';
+      c.shadowBlur = 16;
+      c.fillText('DISCOVERY', cx, H - 102);
+      c.restore();
+
+      c.font = "700 13px 'Cinzel Decorative', serif";
+      c.fillStyle = pal[0] || '#4CC9F0';
+      c.fillText('BARUCH COLLEGE · SPRING 2027 ISS · SSEP', cx, H - 62);
+
+      if (cfg.scanlines) {
+        c.fillStyle = 'rgba(0,0,0,0.22)';
+        for (let y = 0; y < H; y += 6) c.fillRect(0, y, W, 2);
+      }
+
+      c.restore();
+    }
+
+    // 9-Variation Sheet
+    function generateNineSheet() {
+      const cell = 320;
+      sheetCtx.fillStyle = '#0B0912';
+      sheetCtx.fillRect(0, 0, 960, 960);
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const seed = currentSeed + i * 97;
+        const r = createRng(seed);
+        const cfg = getCurrentConfig({
+          seed,
+          baseWidth: el.lockPrism.checked ? parseFloat(el.baseWidth.value) : 280 + r() * 170,
+          height: el.lockPrism.checked ? parseFloat(el.height.value) : 230 + r() * 150,
+          skew: el.lockPrism.checked ? parseFloat(el.skew.value) : Math.floor(r() * 64 - 32),
+          rayCount: el.lockRays.checked ? parseInt(el.rayCount.value, 10) : Math.floor(r() * 6 + 4),
+          rayFan: el.lockRays.checked ? parseFloat(el.rayFan.value) : 45 + r() * 50
+        });
+        sheetCtx.save();
+        sheetCtx.translate(col * cell, row * cell);
+        renderPatchToContext(sheetCtx, cell, cfg, i * 0.4);
+        sheetCtx.restore();
+      }
+      statusLine.textContent = 'Generated 3×3 contact sheet (9 variations).';
+    }
+
+    ['input', 'change'].forEach(ev => {
+      [el.baseWidth, el.height, el.skew, el.rayCount, el.rayFan, el.keywords, el.title, el.embroidery, el.ribbons, el.grid, el.planet, el.scanlines]
+        .forEach(node => node.addEventListener(ev, () => {
+          updateReadouts();
+          renderPatchToContext(ctx, 1000, getCurrentConfig(), animTime);
+        }));
+    });
+
+    el.btnAnimate.addEventListener('click', () => {
+      isAnimating = !isAnimating;
+      el.btnAnimate.textContent = isAnimating ? 'Pause Motion' : 'Play Motion';
+      el.btnAnimate.classList.toggle('active', isAnimating);
+    });
+
+    el.btnRandomize.addEventListener('click', () => {
+      currentSeed = Math.floor(Math.random() * 999999);
+      if (!el.lockPrism.checked) {
+        el.baseWidth.value = Math.floor(Math.random() * 160 + 280);
+        el.height.value = Math.floor(Math.random() * 150 + 230);
+        el.skew.value = Math.floor(Math.random() * 60 - 30);
+      }
+      if (!el.lockRays.checked) {
+        el.rayCount.value = Math.floor(Math.random() * 6 + 4);
+        el.rayFan.value = Math.floor(Math.random() * 50 + 45);
+      }
+      updateReadouts();
+      renderPatchToContext(ctx, 1000, getCurrentConfig(), animTime);
+      statusLine.textContent = `Randomized unlocked parameters (Seed #${currentSeed}).`;
+    });
+
+    el.btnExportPng.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `baruch-ssep-patch-v3-${currentSeed}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    el.btnExportSheet.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `baruch-ssep-9-sheet-v3-${currentSeed}.png`;
+      a.href = sheetCanvas.toDataURL('image/png');
+      a.click();
+    });
+
+    el.btnGenSheet.addEventListener('click', generateNineSheet);
+
+    // Export 3-second WebM video using MediaRecorder
+    el.btnExportWebm.addEventListener('click', () => {
+      if (typeof MediaRecorder === 'undefined') {
+        statusLine.textContent = 'WebM export is not supported in this browser.';
+        return;
+      }
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `baruch-ssep-patch-v3-${currentSeed}.webm`;
+        a.click();
+        URL.revokeObjectURL(url);
+        statusLine.textContent = 'WebM animation exported!';
+      };
+      isAnimating = true;
+      el.btnAnimate.textContent = 'Pause Motion';
+      recorder.start();
+      statusLine.textContent = 'Recording 3-second WebM loop...';
+      setTimeout(() => recorder.stop(), 3000);
+    });
+
+    function loop() {
+      if (isAnimating) {
+        animTime += 0.03;
+        renderPatchToContext(ctx, 1000, getCurrentConfig(), animTime);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    updateSwatches();
+    updateReadouts();
+    renderPatchToContext(ctx, 1000, getCurrentConfig(), animTime);
+    generateNineSheet();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
