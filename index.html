@@ -1,4 +1,4 @@
-cleaned_index_html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -21,7 +21,7 @@ cleaned_index_html = """<!DOCTYPE html>
     }
 
     /* Universal Reset: Enforce strict 0px border-radius across all elements */
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -248,90 +248,6 @@ cleaned_index_html = """<!DOCTYPE html>
       <a class="assignment-card" href="#">04 Commute Story</a>
       <a class="assignment-card" href="#">06 Experimental AI Interface</a>
       <a class="assignment-card" href="poster-generator.html">07 Poster Generator</a>
-      <a class="assignment-card" href="ssep-mission-patch-tool-1.html">09 SSEP Mission Patch Generator</a>
-      <a class="assignment-card" href="chair-sequence.html">16 Chair Sequence (chair1.jpg – chair7.jpg)</a>
-      <a class="assignment-card" href="promotional-poster.webp">17 Cocteau Twins Concert Poster</a>
-      <a class="assignment-card" href="mta-celestial-poster.html">18 Celestial Gothic MTA Poster Tool</a>
-    </div>
-
-    <!-- Reading Response Section: Oy, A.I. by Jaron Lanier -->
-    <section aria-labelledby="oy-ai-response-heading">
-      <h2 id="oy-ai-response-heading" class="section-heading">Oy, A.I. Reading Response</h2>
-      <div class="reading-response-box">
-        <p>
-          &ldquo;The best way to make a human aggregation worse is to worship it.&rdquo; This sentence in Oy, A.I. stands out the most, as it simply states one of the biggest issues with A.I.; the way in which we use, or rather, worship it. In this piece, Jaron Lanier argues for the betterment of AI. He states that one of the best ways to better AI would be to simply add the sources. In the case of writing and art, AI acts as a mashup of ideas. This isn&rsquo;t the issue itself, but the removal of other&rsquo;s inspirations is the issue.
-        </p>
-        <p>
-          I enjoyed the inclusion of the Turing Test, and how he states that it is very human to want to fool others with a sense of perfection. Also, the Cohen line of everything having cracks, and in the cracks is where we find the light. This false sense of perfection is where AI loses its humanity. And it&rsquo;s the loss of humanity that is causing a sense of false worship. I agree with Lanier, as I have recently begun to use AI more, and I find its usefulness/convenience beneficial. I also appreciate this sentiment against perfection, and after reading this piece, intend to be more mindful about sourcing and integrating natural human chaos into AI projects.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    /* Plain-English JavaScript: Continuous Fast-Moving Drifting Celestial Particle Engine */
-    (function () {
-      const canvas = document.getElementById('starfield-canvas');
-      const ctx = canvas.getContext('2d');
-      const stars = [];
-      const STAR_COUNT = 150;
-
-      // Dynamically fit canvas to full browser viewport on window resize
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      // Initialize celestial particles in both Moonlight Silver and Dark Pink
-      for (let i = 0; i < STAR_COUNT; i++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          size: Math.random() * 2.2 + 0.8,
-          speedX: (Math.random() - 0.5) * 1.4,
-          speedY: -(Math.random() * 2.0 + 0.8), // Upward drifting motion
-          alpha: Math.random() * 0.7 + 0.3,
-          twinkleSpeed: Math.random() * 0.03 + 0.01,
-          isPink: Math.random() > 0.75 // 25% Dark Pink accent stars, 75% Moonlight Silver
-        });
-      }
-
-      // Animation loop: updates positions, handles edge wrapping, and applies twinkling alpha
-      function animateStarfield() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          s.y += s.speedY;
-          s.x += s.speedX;
-          s.alpha += Math.sin(Date.now() * s.twinkleSpeed) * 0.012;
-
-          // Wrap particles smoothly across screen boundaries
-          if (s.y < 0) s.y = canvas.height;
-          if (s.x < 0) s.x = canvas.width;
-          if (s.x > canvas.width) s.x = 0;
-
-          const boundedAlpha = Math.max(0.15, Math.min(0.9, s.alpha));
-          ctx.fillStyle = s.isPink
-            ? `rgba(194, 58, 128, ${boundedAlpha})`
-            : `rgba(216, 220, 230, ${boundedAlpha})`;
-
-          ctx.fillRect(s.x, s.y, s.size, s.size);
-        }
-
-        requestAnimationFrame(animateStarfield);
-      }
-
-      animateStarfield();
-    })();
-  </script>
-</body>
-</html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(cleaned_index_html)
-
-print("Updated index.html with Custom Instructions and Style Guide removed.")
+      <a class="assignment-card" href="ssep-sketches.html">09a SSEP Session 1: Symbols by Hand Sketches</a>
+      <a class="assignment-card" href="ssep-mission-patch-tool-1.html">09b SSEP Mission Patch Generator v1</a>
+      <a class="assignment-card" href="ssep-mission-patch-tool-2.html">09c SSEP
