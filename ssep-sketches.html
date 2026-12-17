@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSEP Session 1: Symbols by Hand // Aliou Diallo</title>
+
+  <!-- Google Fonts: UnifrakturCook for Gothic Headings, Cinzel Decorative for Body & Labels -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Core Celestial Gothic Palette */
+    :root {
+      --bg-black: #0B0912;
+      --surface-dark: #130E21;
+      --silver: #D8DCE6;
+      --dark-pink: #C23A80;
+      --pink-glow: rgba(194, 58, 128, 0.38);
+      --font-gothic: 'UnifrakturCook', cursive;
+      --font-roman: 'Cinzel Decorative', serif;
+    }
+
+    /* Universal Reset: Strict 0px square corners everywhere */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--silver);
+      font-family: var(--font-roman);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #starfield-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      width: 100%;
+      height: 360px;
+      position: relative;
+      z-index: 2;
+      background-color: #140E22;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        radial-gradient(circle at 75% 30%, rgba(194, 58, 128, 0.28), transparent 60%),
+        url('hero.jpeg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border-bottom: 2px solid var(--dark-pink);
+    }
+
+    .hero-nameplate {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      font-family: var(--font-gothic);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--silver);
+      text-shadow: 0 0 12px var(--pink-glow);
+    }
+
+    /* Main Container */
+    .content-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      padding: 12px 16px;
+      border: 2px solid var(--dark-pink);
+      color: var(--dark-pink);
+      background: transparent;
+      font-family: var(--font-roman);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus {
+      background-color: var(--dark-pink);
+      color: var(--silver);
+      box-shadow: 0 0 14px var(--pink-glow);
+      outline: none;
+    }
+
+    h1 {
+      font-family: var(--font-gothic);
+      font-size: 4rem;
+      line-height: 1.1;
+      color: var(--silver);
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--silver);
+      max-width: 900px;
+    }
+
+    /* Sketches Grid */
+    .sketches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .sketch-card {
+      border: 2px solid var(--dark-pink);
+      background-color: rgba(19, 14, 33, 0.9);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 18px rgba(194, 58, 128, 0.2);
+    }
+
+    .sketch-image-wrap {
+      width: 100%;
+      background-color: var(--bg-black);
+      border-bottom: 2px solid var(--dark-pink);
+      overflow: hidden;
+    }
+
+    .sketch-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .sketch-meta {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sketch-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--dark-pink);
+      text-transform: uppercase;
+    }
+
+    .sketch-title {
+      font-family: var(--font-gothic);
+      font-size: 2.1rem;
+      line-height: 1.1;
+      color: var(--silver);
+    }
+
+    .sketch-note {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--silver);
+    }
+
+    @media (max-width: 899px) {
+      .hero-banner {
+        height: 260px;
+      }
+      .hero-nameplate {
+        font-size: 2.8rem;
+      }
+      h1 {
+        font-size: 2.8rem;
+      }
+      .sketches-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="starfield-canvas"></canvas>
+
+  <header class="hero-banner">
+    <div class="hero-nameplate">Aliou Diallo</div>
+  </header>
+
+  <main class="content-container">
+    <div class="top-nav">
+      <a class="nav-btn" href="index.html">← Back to Index</a>
+      <a class="nav-btn" href="ssep-mission-patch-tool-1.html">Open Mission Patch Tool →</a>
+    </div>
+
+    <div>
+      <h1>Session 1: Symbols by Hand</h1>
+      <p class="subtitle">
+        ART 3041 · Baruch College SSEP Mission Patch Competition (Spring 2027 ISS Experiment).
+        Initial hand-drawn ideation answering: <em>What message would Baruch send into space?</em>
+      </p>
+    </div>
+
+    <section class="sketches-grid" aria-label="SSEP Session 1 Hand-Drawn Sketches">
+      <!-- 01 Visual Translation Game -->
+      <article class="sketch-card">
+        <div class="sketch-image-wrap">
+          <img src="sketch-detail.jpeg" alt="Visual Translation Game sketches for Curiosity, Discovery, Weightlessness, Collab, and Experimentation">
+        </div>
+        <div class="sketch-meta">
+          <span class="sketch-tag">01 · Visual Translation Game</span>
+          <h2 class="sketch-title">Abstract Prompts</h2>
+          <p class="sketch-note">
+            Two-minute visual responses to <strong>Curiosity</strong>, <strong>Discovery</strong> (including the Egyptian pyramid prism inside a magnifying glass), <strong>Weightlessness</strong>, <strong>Collab</strong> (handshake of atoms, planets at dinner), and <strong>Experimentation</strong>.
+          </p>
+        </div>
+      </article>
+
+      <!-- 02 Symbol Mapping -->
+      <article class="sketch-card">
+        <div class="sketch-image-wrap">
+          <img src="sketch-mapping.jpeg" alt="Symbol Mapping mind maps connecting Space Research and Baruch Community">
+        </div>
+        <div class="sketch-meta">
+          <span class="sketch-tag">02 · Symbol Mapping</span>
+          <h2 class="sketch-title">Space Research &amp; Baruch</h2>
+          <p class="sketch-note">
+            Two mind maps linking <strong>Space Research</strong> (aliens, astronauts, gravity/antigravity, crystals, holographic material, discovery) with the <strong>Baruch Community</strong> (NYC, diversity, creative science, technology, learning, new brain paths).
+          </p>
+        </div>
+      </article>
+
+      <!-- 03 Rapid Concept Generation -->
+      <article class="sketch-card">
+        <div class="sketch-image-wrap">
+          <img src="sketch-translate.jpeg" alt="Rapid Concept Generation thumbnails across Geometric, Narrative, Abstract, Symbolic, Minimal, and Unexpected">
+        </div>
+        <div class="sketch-meta">
+          <span class="sketch-tag">03 · Rapid Concept Generation</span>
+          <h2 class="sketch-title">Six Patch Thumbnails</h2>
+          <p class="sketch-note">
+            Explorations across six prompts: <strong>Geometric</strong> (wave rays), <strong>Narrative</strong> (planets), <strong>Abstract</strong> (sun in prism of light, sun on a feather), <strong>Symbolic</strong> (torch), <strong>Minimal</strong> (star within star), and <strong>Unexpected</strong> (unicorn &amp; sound).
+          </p>
+        </div>
+      </article>
+
+      <!-- 04 Selected Concept Detail -->
+      <article class="sketch-card">
+        <div class="sketch-image-wrap">
+          <img src="sketch-thumbnail.jpeg" alt="Close-up detail of the selected magnifying glass Egyptian pyramid prism concept">
+        </div>
+        <div class="sketch-meta">
+          <span class="sketch-tag">04 · Selected Concept Detail</span>
+          <h2 class="sketch-title">The Prism of Discovery</h2>
+          <p class="sketch-note">
+            Close-up of the selected hybrid concept: a magnifying glass framing an Egyptian pyramid that acts as a prism of light—bridging scientific observation, wonder, and discovery in microgravity.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    /* Drifting Moonlight Silver and Dark Pink Starfield Canvas */
+    (function () {
+      const canvas = document.getElementById('starfield-canvas');
+      const ctx = canvas.getContext('2d');
+      const stars = [];
+      const STAR_COUNT = 140;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 2.2 + 0.8,
+          speedX: (Math.random() - 0.5) * 1.3,
+          speedY: -(Math.random() * 1.9 + 0.7),
+          alpha: Math.random() * 0.7 + 0.25,
+          twinkleSpeed: Math.random() * 0.03 + 0.01,
+          isPink: Math.random() > 0.75
+        });
+      }
+
+      function animateStarfield() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.y += s.speedY;
+          s.x += s.speedX;
+          s.alpha += Math.sin(Date.now() * s.twinkleSpeed) * 0.012;
+
+          if (s.y < 0) s.y = canvas.height;
+          if (s.x < 0) s.x = canvas.width;
+          if (s.x > canvas.width) s.x = 0;
+
+          const boundedAlpha = Math.max(0.15, Math.min(0.9, s.alpha));
+          ctx.fillStyle = s.isPink
+            ? `rgba(194, 58, 128, ${boundedAlpha})`
+            : `rgba(216, 220, 230, ${boundedAlpha})`;
+
+          ctx.fillRect(s.x, s.y, s.size, s.size);
+        }
+
+        requestAnimationFrame(animateStarfield);
+      }
+
+      animateStarfield();
+    })();
+  </script>
+</body>
+</html>
