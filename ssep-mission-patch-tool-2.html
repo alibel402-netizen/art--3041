@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSEP Mission Patch Generator v2 — Retro-Future Prism of Discovery</title>
+
+  <!-- Typography: UnifrakturCook for Headings, Cinzel Decorative for Body & Telemetry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Plain-English CSS Reset & Celestial Gothic / Retro-Future Color Variables */
+    :root {
+      --bg-black: #0B0912;          /* Blackberry Black background */
+      --silver: #D8DCE6;            /* Moonlight Silver text & line art */
+      --dark-pink: #C23A80;         /* Dark Pink accents & interactive borders */
+      --gold-accent: #E8C372;       /* Refractive solar quartz warmth */
+      --violet-accent: #9D4EDD;     /* Spectral dispersion highlight */
+      --cyan-accent: #4CC9F0;       /* Retro-future horizon cyan */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important; /* Strict 0px border-radius everywhere */
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--silver);
+      font-family: 'Cinzel Decorative', serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Fixed Canvas for Continuous Background Drifting Star Particles */
+    #bg-stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Main Application Wrapper */
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Full-Width Hero Section (380px Desktop / 260px Mobile) */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(11, 9, 18, 0.55) 0%, rgba(11, 9, 18, 0.96) 100%),
+                  radial-gradient(circle at center, #261738 0%, #0B0912 80%);
+      border-bottom: 2px solid var(--dark-pink);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .author-badge {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--silver);
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .hero-nav {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-title {
+      font-family: 'UnifrakturCook', cursive;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      color: var(--silver);
+      text-shadow: 0 0 16px rgba(194, 58, 128, 0.75);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.8rem, 1.9vw, 1.05rem);
+      color: var(--dark-pink);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* 3-Column Desktop Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr 320px;
+      gap: 24px;
+      padding: 32px 24px;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .panel {
+      background: rgba(11, 9, 18, 0.9);
+      border: 2px solid rgba(194, 58, 128, 0.55);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      font-family: 'UnifrakturCook', cursive;
+      font-size: 1.75rem;
+      color: var(--silver);
+      border-bottom: 1px solid var(--dark-pink);
+      padding-bottom: 8px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .control-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--silver);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-value {
+      color: var(--dark-pink);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1d182b;
+      outline: none;
+      border: 1px solid rgba(216, 220, 230, 0.35);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      background: var(--dark-pink);
+      cursor: pointer;
+      border: 1px solid var(--silver);
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: #13101c;
+      border: 1px solid rgba(216, 220, 230, 0.35);
+      color: var(--silver);
+      font-family: 'Cinzel Decorative', serif;
+      padding: 9px 10px;
+      font-size: 0.76rem;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--dark-pink);
+    }
+
+    /* Toggle Checkboxes */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 6px 8px;
+      background: #13101c;
+      border: 1px solid rgba(216, 220, 230, 0.22);
+      cursor: pointer;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      accent-color: var(--dark-pink);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Preset Buttons Row */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      text-align: center;
+      background: transparent;
+      color: var(--silver);
+      border: 2px solid var(--dark-pink);
+      padding: 10px 14px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 200ms ease;
+    }
+
+    .action-btn:hover,
+    .action-btn.active {
+      background: var(--dark-pink);
+      color: var(--bg-black);
+    }
+
+    .action-btn.secondary {
+      border-color: var(--silver);
+    }
+
+    .action-btn.secondary:hover {
+      background: var(--silver);
+      color: var(--bg-black);
+    }
+
+    .action-btn.small {
+      padding: 7px 10px;
+      font-size: 0.68rem;
+    }
+
+    /* Center Stage Viewport */
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 18px;
+    }
+
+    .canvas-container {
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 1 / 1;
+      border: 2px solid var(--dark-pink);
+      box-shadow: 0 0 34px rgba(194, 58, 128, 0.32);
+      background: var(--bg-black);
+      position: relative;
+    }
+
+    #patch-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .canvas-legend {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: rgba(216, 220, 230, 0.75);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .button-stack {
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .info-card {
+      background: #13101c;
+      border-left: 2px solid var(--dark-pink);
+      padding: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      line-height: 1.6;
+      color: rgba(216, 220, 230, 0.88);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-card strong {
+      color: var(--silver);
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        height: 280px;
+      }
+      .hero-nav {
+        display: none;
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .button-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Starfield Animation Canvas -->
+  <canvas id="bg-stars"></canvas>
+
+  <div class="app-wrapper">
+    <!-- Top Full-Width Hero Section -->
+    <header class="hero">
+      <div class="author-badge">Aliou Diallo · ART 3041</div>
+      <div class="hero-nav">
+        <a href="index.html" class="action-btn small secondary">Index</a>
+        <a href="ssep-sketches.html" class="action-btn small secondary">Session 1 Sketches</a>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title">Prism of Discovery v2</h1>
+        <p class="hero-subtitle">Retro-Future Baruch SSEP Mission Patch Generator · 3.5″ × 3.5″</p>
+      </div>
+    </header>
+
+    <!-- 3-Column Generative Workspace -->
+    <main class="main-grid">
+
+      <!-- Column 1: Prism & Retro-Future Scene Controls -->
+      <section class="panel">
+        <h2 class="panel-header">Prism &amp; Scene</h2>
+
+        <div class="control-group">
+          <span class="control-label">Quick Presets</span>
+          <div class="preset-grid">
+            <button type="button" class="action-btn small preset-btn" data-preset="classic">Prism of Discovery (Classic)</button>
+            <button type="button" class="action-btn small preset-btn" data-preset="hyper">Hyper-Spectrum 1979</button>
+            <button type="button" class="action-btn small preset-btn" data-preset="midnight">Midnight Telemetry (CRT)</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-base-width">
+            Pyramid Base Span <span class="control-value" id="val-base-width">340px</span>
+          </label>
+          <input type="range" id="param-base-width" min="220" max="440" value="340">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-height">
+            Pyramid Apex Height <span class="control-value" id="val-height">260px</span>
+          </label>
+          <input type="range" id="param-height" min="160" max="360" value="260">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-skew">
+            Perspective Azimuth <span class="control-value" id="val-skew">22°</span>
+          </label>
+          <input type="range" id="param-skew" min="-45" max="45" value="22">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-facet-alpha">
+            Quartz Facet Shading <span class="control-value" id="val-facet-alpha">65%</span>
+          </label>
+          <input type="range" id="param-facet-alpha" min="20" max="95" value="65">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-lens-size">
+            Lens Ring Diameter <span class="control-value" id="val-lens-size">570px</span>
+          </label>
+          <input type="range" id="param-lens-size" min="450" max="650" value="570">
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Retro-Future Layers</span>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <span>Rainbow Ribbon Beams</span>
+              <input type="checkbox" id="toggle-ribbons" checked>
+            </label>
+            <label class="toggle-item">
+              <span>Horizon Perspective Grid</span>
+              <input type="checkbox" id="toggle-grid" checked>
+            </label>
+            <label class="toggle-item">
+              <span>Orbiting Ringed Planet</span>
+              <input type="checkbox" id="toggle-sun" checked>
+            </label>
+            <label class="toggle-item">
+              <span>CRT Scanlines Overlay</span>
+              <input type="checkbox" id="toggle-scanlines">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 2: Live Mission Patch Canvas Viewport & Actions -->
+      <section class="panel stage-panel">
+        <h2 class="panel-header">Patch Viewport</h2>
+
+        <div class="canvas-container">
+          <canvas id="patch-canvas" width="1000" height="1000"></canvas>
+        </div>
+
+        <div class="canvas-legend">
+          Target Output: 3.5″ × 3.5″ Patch · Native 1000 × 1000 px PNG
+        </div>
+
+        <div class="button-stack">
+          <button type="button" class="action-btn active" id="btn-animate">Pause Motion</button>
+          <button type="button" class="action-btn" id="btn-randomize">Randomize Seed</button>
+          <button type="button" class="action-btn secondary" id="btn-reset">Reset Default</button>
+          <button type="button" class="action-btn secondary" id="btn-export">Export High-Res PNG</button>
+        </div>
+      </section>
+
+      <!-- Column 3: Typographic Spectral Rays & Mission Text -->
+      <section class="panel">
+        <h2 class="panel-header">Spectral Rays</h2>
+
+        <div class="control-group">
+          <label class="control-label" for="param-ray-count">
+            Refracted Word Streams <span class="control-value" id="val-ray-count">7 Rays</span>
+          </label>
+          <input type="range" id="param-ray-count" min="3" max="12" value="7">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-ray-fan">
+            Spectral Fan Spread <span class="control-value" id="val-ray-fan">72°</span>
+          </label>
+          <input type="range" id="param-ray-fan" min="25" max="120" value="72">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-font-size">
+            Word Ray Font Scale <span class="control-value" id="val-font-size">13px</span>
+          </label>
+          <input type="range" id="param-font-size" min="10" max="20" value="13">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-stipple">
+            Lens Stipple Particles <span class="control-value" id="val-stipple">160</span>
+          </label>
+          <input type="range" id="param-stipple" min="30" max="360" value="160">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="param-handle-angle">
+            Handle Axis Angle <span class="control-value" id="val-handle-angle">42°</span>
+          </label>
+          <input type="range" id="param-handle-angle" min="25" max="65" value="42">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-keywords">Spectral Ray Vocabulary</label>
+          <textarea id="input-keywords" rows="3">DISCOVERY, BARUCH, MICROGRAVITY, REFRACTION, SSEP-2027, QUANTUM, KNOWLEDGE, SPECTRUM, COSMOS</textarea>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-title">Upper Emblem Rocker</label>
+          <input type="text" id="input-title" value="BARUCH COLLEGE · SSEP MISSION · DISCOVERY">
+        </div>
+
+        <div class="info-card">
+          <strong>Design Concept:</strong>
+          Baruch projects empirical inquiry into microgravity. The magnifying lens focuses ancient pyramid geometry into a retro-future prism radiating spectral ribbons of language and code.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // --- SECTION 1: CONTINUOUS BACKGROUND STARFIELD ---
+    const bgCanvas = document.getElementById('bg-stars');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgWidth = bgCanvas.width = window.innerWidth;
+    let bgHeight = bgCanvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+      initBackgroundStars();
+    });
+
+    const stars = [];
+    function initBackgroundStars() {
+      stars.length = 0;
+      for (let i = 0; i < 140; i++) {
+        stars.push({
+          x: Math.random() * bgWidth,
+          y: Math.random() * bgHeight,
+          radius: Math.random() * 1.5 + 0.4,
+          speedX: (Math.random() * 1.4 + 0.4) * (Math.random() > 0.5 ? 1 : -1),
+          speedY: -(Math.random() * 1.8 + 0.8),
+          alpha: Math.random() * 0.75 + 0.2
+        });
+      }
+    }
+    initBackgroundStars();
+
+    function renderBackgroundStars() {
+      bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+      for (const s of stars) {
+        bgCtx.fillStyle = s.alpha > 0.7 ? '#C23A80' : '#D8DCE6';
+        bgCtx.globalAlpha = s.alpha;
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        bgCtx.fill();
+        s.x += s.speedX;
+        s.y += s.speedY;
+        if (s.y < 0) { s.y = bgHeight; s.x = Math.random() * bgWidth; }
+        if (s.x < 0) s.x = bgWidth;
+        if (s.x > bgWidth) s.x = 0;
+      }
+      requestAnimationFrame(renderBackgroundStars);
+    }
+    requestAnimationFrame(renderBackgroundStars);
+
+    // --- SECTION 2: SEEDED RNG ---
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return function () {
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // --- SECTION 3: RETRO-FUTURE MISSION PATCH ENGINE v2 ---
+    const canvas = document.getElementById('patch-canvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      baseWidth: document.getElementById('param-base-width'),
+      height: document.getElementById('param-height'),
+      skew: document.getElementById('param-skew'),
+      facetAlpha: document.getElementById('param-facet-alpha'),
+      lensSize: document.getElementById('param-lens-size'),
+      handleAngle: document.getElementById('param-handle-angle'),
+      rayCount: document.getElementById('param-ray-count'),
+      rayFan: document.getElementById('param-ray-fan'),
+      fontSize: document.getElementById('param-font-size'),
+      stipple: document.getElementById('param-stipple'),
+      keywords: document.getElementById('input-keywords'),
+      title: document.getElementById('input-title'),
+      toggleRibbons: document.getElementById('toggle-ribbons'),
+      toggleGrid: document.getElementById('toggle-grid'),
+      toggleSun: document.getElementById('toggle-sun'),
+      toggleScanlines: document.getElementById('toggle-scanlines'),
+      btnAnimate: document.getElementById('btn-animate'),
+      btnRandomize: document.getElementById('btn-randomize'),
+      btnReset: document.getElementById('btn-reset'),
+      btnExport: document.getElementById('btn-export')
+    };
+
+    const labels = {
+      baseWidth: document.getElementById('val-base-width'),
+      height: document.getElementById('val-height'),
+      skew: document.getElementById('val-skew'),
+      facetAlpha: document.getElementById('val-facet-alpha'),
+      lensSize: document.getElementById('val-lens-size'),
+      handleAngle: document.getElementById('val-handle-angle'),
+      rayCount: document.getElementById('val-ray-count'),
+      rayFan: document.getElementById('val-ray-fan'),
+      fontSize: document.getElementById('val-font-size'),
+      stipple: document.getElementById('val-stipple')
+    };
+
+    let currentSeed = 2027;
+    let isAnimating = true;
+    let animTime = 0;
+
+    function updateReadouts() {
+      labels.baseWidth.textContent = `${el.baseWidth.value}px`;
+      labels.height.textContent = `${el.height.value}px`;
+      labels.skew.textContent = `${el.skew.value}°`;
+      labels.facetAlpha.textContent = `${el.facetAlpha.value}%`;
+      labels.lensSize.textContent = `${el.lensSize.value}px`;
+      labels.handleAngle.textContent = `${el.handleAngle.value}°`;
+      labels.rayCount.textContent = `${el.rayCount.value} Rays`;
+      labels.rayFan.textContent = `${el.rayFan.value}°`;
+      labels.fontSize.textContent = `${el.fontSize.value}px`;
+      labels.stipple.textContent = el.stipple.value;
+    }
+
+    const DEFAULTS = {
+      baseWidth: 340, height: 260, skew: 22, facetAlpha: 65,
+      lensSize: 570, handleAngle: 42, rayCount: 7, rayFan: 72,
+      fontSize: 13, stipple: 160,
+      ribbons: true, grid: true, sun: true, scanlines: false,
+      title: 'BARUCH COLLEGE · SSEP MISSION · DISCOVERY'
+    };
+
+    function applyConfig(cfg) {
+      el.baseWidth.value = cfg.baseWidth;
+      el.height.value = cfg.height;
+      el.skew.value = cfg.skew;
+      el.facetAlpha.value = cfg.facetAlpha;
+      el.lensSize.value = cfg.lensSize;
+      el.handleAngle.value = cfg.handleAngle;
+      el.rayCount.value = cfg.rayCount;
+      el.rayFan.value = cfg.rayFan;
+      el.fontSize.value = cfg.fontSize;
+      el.stipple.value = cfg.stipple;
+      el.toggleRibbons.checked = cfg.ribbons;
+      el.toggleGrid.checked = cfg.grid;
+      el.toggleSun.checked = cfg.sun;
+      el.toggleScanlines.checked = cfg.scanlines;
+      if (cfg.title) el.title.value = cfg.title;
+      updateReadouts();
+      drawMissionPatch();
+    }
+
+    // Presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'classic') {
+          applyConfig({ ...DEFAULTS, scanlines: false });
+        } else if (p === 'hyper') {
+          applyConfig({
+            ...DEFAULTS,
+            baseWidth: 380, height: 285, skew: -18, facetAlpha: 80,
+            rayCount: 10, rayFan: 96, ribbons: true, grid: true, sun: true, scanlines: false
+          });
+        } else if (p === 'midnight') {
+          applyConfig({
+            ...DEFAULTS,
+            baseWidth: 310, height: 245, skew: 30, facetAlpha: 45,
+            rayCount: 5, rayFan: 55, ribbons: false, grid: true, sun: true, scanlines: true
+          });
+        }
+      });
+    });
+
+    Object.values(el).forEach(control => {
+      if (control.tagName === 'INPUT' || control.tagName === 'TEXTAREA') {
+        control.addEventListener('input', () => {
+          updateReadouts();
+          drawMissionPatch();
+        });
+      }
+    });
+
+    el.btnAnimate.addEventListener('click', () => {
+      isAnimating = !isAnimating;
+      el.btnAnimate.textContent = isAnimating ? 'Pause Motion' : 'Play Motion';
+      el.btnAnimate.classList.toggle('active', isAnimating);
+    });
+
+    el.btnReset.addEventListener('click', () => {
+      currentSeed = 2027;
+      applyConfig(DEFAULTS);
+    });
+
+    el.btnRandomize.addEventListener('click', () => {
+      currentSeed = Math.floor(Math.random() * 999999);
+      applyConfig({
+        baseWidth: Math.floor(Math.random() * 140 + 260),
+        height: Math.floor(Math.random() * 120 + 200),
+        skew: Math.floor(Math.random() * 64 - 32),
+        facetAlpha: Math.floor(Math.random() * 40 + 50),
+        lensSize: Math.floor(Math.random() * 90 + 500),
+        handleAngle: Math.floor(Math.random() * 28 + 30),
+        rayCount: Math.floor(Math.random() * 6 + 5),
+        rayFan: Math.floor(Math.random() * 55 + 50),
+        fontSize: Math.floor(Math.random() * 5 + 11),
+        stipple: Math.floor(Math.random() * 180 + 80),
+        ribbons: el.toggleRibbons.checked,
+        grid: el.toggleGrid.checked,
+        sun: el.toggleSun.checked,
+        scanlines: el.toggleScanlines.checked
+      });
+    });
+
+    el.btnExport.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `baruch-ssep-patch-v2-${currentSeed}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // --- MAIN DRAWING PIPELINE ---
+    function drawMissionPatch() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const cx = W / 2;
+      const cy = H / 2 - 25;
+
+      // 1. Deep Space Void
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#0B0912';
+      ctx.fillRect(0, 0, W, H);
+
+      const bgGrad = ctx.createRadialGradient(cx, cy, 40, cx, cy, 600);
+      bgGrad.addColorStop(0, '#221438');
+      bgGrad.addColorStop(0.7, '#0B0912');
+      bgGrad.addColorStop(1, '#040308');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Outer 3.5" x 3.5" Patch Border
+      ctx.strokeStyle = '#C23A80';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.strokeStyle = '#D8DCE6';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+      drawCornerMarkers(W, H);
+
+      // 3. Magnifying Glass Handle
+      const lensDiameter = parseFloat(el.lensSize.value);
+      const lensRadius = lensDiameter / 2;
+      const handleRad = (parseFloat(el.handleAngle.value) * Math.PI) / 180;
+      drawMagnifyingHandle(cx, cy, lensRadius, handleRad);
+
+      // 4. Inside-Lens Retro-Future World (Clipped)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, lensRadius * 0.96, 0, Math.PI * 2);
+      ctx.clip();
+
+      drawStippleField(cx, cy, lensRadius * 0.96, parseInt(el.stipple.value, 10));
+
+      if (el.toggleSun.checked) {
+        drawOrbitingPlanet(cx, cy - 35, lensRadius * 0.48);
+      }
+
+      if (el.toggleGrid.checked) {
+        drawHorizonGrid(cx, cy, lensRadius);
+      }
+
+      ctx.restore();
+
+      // 5. Classical Egyptian Prism of Light
+      const prismData = drawPrism(
+        cx, cy,
+        parseFloat(el.baseWidth.value),
+        parseFloat(el.height.value),
+        parseFloat(el.skew.value),
+        parseFloat(el.facetAlpha.value) / 100
+      );
+
+      // 6. Retro-Future Ribbon Beams + Word Streams
+      const keywordList = el.keywords.value.split(',').map(s => s.trim()).filter(Boolean);
+      drawSpectralOutput(
+        cx, cy, prismData,
+        parseInt(el.rayCount.value, 10),
+        parseFloat(el.rayFan.value),
+        parseInt(el.fontSize.value, 10),
+        keywordList,
+        el.toggleRibbons.checked
+      );
+
+      // 7. Rotating Bezel & Micrometer Ticks
+      drawLensBezel(cx, cy, lensRadius);
+
+      // 8. Curved Upper & Lower Rockers
+      drawMissionTypography(cx, cy, lensRadius, el.title.value.trim() || 'BARUCH SSEP', W, H);
+
+      // 9. Optional CRT Scanlines Overlay
+      if (el.toggleScanlines.checked) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+        for (let y = 0; y < H; y += 6) {
+          ctx.fillRect(0, y, W, 2);
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawCornerMarkers(W, H) {
+      ctx.strokeStyle = 'rgba(216, 220, 230, 0.45)';
+      ctx.lineWidth = 1;
+      [48, W - 48].forEach(x => {
+        [48, H - 48].forEach(y => {
+          ctx.beginPath();
+          ctx.moveTo(x - 12, y); ctx.lineTo(x + 12, y);
+          ctx.moveTo(x, y - 12); ctx.lineTo(x, y + 12);
+          ctx.stroke();
+        });
+      });
+    }
+
+    function drawOrbitingPlanet(cx, cy, r) {
+      ctx.save();
+
+      // Slow orbital drift behind the prism apex
+      const orbitX = cx + Math.sin(animTime * 0.55) * (r * 0.35);
+      const orbitY = cy + Math.cos(animTime * 0.35) * 14 - 12;
+      const planetR = r * 0.56;
+      const tilt = -0.32 + Math.sin(animTime * 0.4) * 0.08;
+
+      // Back half of the planetary rings
+      ctx.save();
+      ctx.translate(orbitX, orbitY);
+      ctx.rotate(tilt);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, planetR * 1.95, planetR * 0.44, 0, Math.PI, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(76, 201, 240, 0.72)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(0, 0, planetR * 2.28, planetR * 0.56, 0, Math.PI, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(194, 58, 128, 0.52)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Planet sphere body
+      const grad = ctx.createRadialGradient(
+        orbitX - planetR * 0.35, orbitY - planetR * 0.35, planetR * 0.1,
+        orbitX, orbitY, planetR
+      );
+      grad.addColorStop(0, '#E8C372');
+      grad.addColorStop(0.35, '#C23A80');
+      grad.addColorStop(0.75, '#4A1D70');
+      grad.addColorStop(1, '#120C20');
+
+      ctx.beginPath();
+      ctx.arc(orbitX, orbitY, planetR, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = 0.88;
+      ctx.fill();
+
+      // Subtle atmospheric latitude bands inside the planet
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(orbitX, orbitY, planetR, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.globalAlpha = 0.25;
+      ctx.fillStyle = '#D8DCE6';
+      for (let i = -2; i <= 2; i++) {
+        ctx.fillRect(orbitX - planetR, orbitY + i * (planetR * 0.34), planetR * 2, 3);
+      }
+      ctx.restore();
+
+      // Front half of the planetary rings
+      ctx.save();
+      ctx.translate(orbitX, orbitY);
+      ctx.rotate(tilt);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, planetR * 1.95, planetR * 0.44, 0, 0, Math.PI);
+      ctx.strokeStyle = 'rgba(76, 201, 240, 0.88)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(0, 0, planetR * 2.28, planetR * 0.56, 0, 0, Math.PI);
+      ctx.strokeStyle = 'rgba(232, 195, 114, 0.65)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Small orbiting moon gliding along the ring path
+      const moonAngle = animTime * 1.15;
+      const moonX = orbitX + Math.cos(moonAngle) * (planetR * 2.1);
+      const moonY = orbitY + Math.sin(moonAngle) * (planetR * 0.52);
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#D8DCE6';
+      ctx.shadowColor = '#4CC9F0';
+      ctx.shadowBlur = 10;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawHorizonGrid(cx, cy, r) {
+      ctx.save();
+      const horizonY = cy + 68;
+      ctx.strokeStyle = 'rgba(76, 201, 240, 0.42)';
+      ctx.lineWidth = 1.4;
+
+      // Horizontal receding lines (slowly scrolling)
+      const scroll = (animTime * 18) % 24;
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const y = horizonY + Math.pow(t, 1.7) * (r * 0.78) + scroll * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(cx - r, y);
+        ctx.lineTo(cx + r, y);
+        ctx.stroke();
+      }
+
+      // Vertical perspective spokes
+      ctx.strokeStyle = 'rgba(194, 58, 128, 0.45)';
+      for (let i = -7; i <= 7; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + i * 26, horizonY);
+        ctx.lineTo(cx + i * 115, cy + r);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawMagnifyingHandle(cx, cy, r, angleRad) {
+      const startX = cx + Math.cos(angleRad) * (r - 8);
+      const startY = cy + Math.sin(angleRad) * (r - 8);
+      const len = 330;
+      const endX = startX + Math.cos(angleRad) * len;
+      const endY = startY + Math.sin(angleRad) * len;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.strokeStyle = '#D8DCE6';
+      ctx.lineWidth = 18;
+      ctx.lineCap = 'square';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.strokeStyle = '#C23A80';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      for (let d = 70; d < len - 35; d += 26) {
+        const nx = startX + Math.cos(angleRad) * d;
+        const ny = startY + Math.sin(angleRad) * d;
+        const px = -Math.sin(angleRad) * 15;
+        const py = Math.cos(angleRad) * 15;
+        ctx.beginPath();
+        ctx.moveTo(nx - px, ny - py);
+        ctx.lineTo(nx + px, ny + py);
+        ctx.strokeStyle = '#D8DCE6';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(endX, endY, 14, 0, Math.PI * 2);
+      ctx.fillStyle = '#C23A80';
+      ctx.fill();
+      ctx.strokeStyle = '#D8DCE6';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawStippleField(cx, cy, maxR, count) {
+      const rng = createRng(currentSeed + 77);
+      for (let i = 0; i < count; i++) {
+        const angle = rng() * Math.PI * 2 + (isAnimating ? animTime * 0.03 * (i % 2 === 0 ? 1 : -1) : 0);
+        const dist = Math.sqrt(rng()) * maxR;
+        const px = cx + Math.cos(angle) * dist;
+        const py = cy + Math.sin(angle) * dist;
+        const radius = rng() * 1.6 + 0.4;
+
+        ctx.fillStyle = i % 6 === 0 ? '#4CC9F0' : (i % 4 === 0 ? '#C23A80' : '#D8DCE6');
+        ctx.globalAlpha = rng() * 0.45 + 0.35;
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawPrism(cx, cy, baseWidth, pyramidH, skewDeg, facetAlpha) {
+      ctx.save();
+      const skewRad = (skewDeg * Math.PI) / 180;
+      const baseDepth = baseWidth * 0.45;
+      const bob = Math.sin(animTime * 1.4) * 5;
+
+      const apex = { x: cx + Math.sin(skewRad) * 40, y: cy - (pyramidH * 0.58) + bob };
+      const front = { x: cx + Math.sin(skewRad) * 60, y: cy + (baseDepth * 0.72) + bob };
+      const left = { x: cx - (baseWidth * 0.52), y: cy + (baseDepth * 0.16) + bob };
+      const right = { x: cx + (baseWidth * 0.52), y: cy + (baseDepth * 0.08) + bob };
+      const back = { x: cx - Math.sin(skewRad) * 35, y: cy - (baseDepth * 0.48) + bob };
+
+      // Base Floor
+      ctx.beginPath();
+      ctx.moveTo(left.x, left.y); ctx.lineTo(front.x, front.y);
+      ctx.lineTo(right.x, right.y); ctx.lineTo(back.x, back.y);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(20, 14, 34, 0.85)';
+      ctx.fill();
+
+      // Back Wireframe
+      ctx.strokeStyle = 'rgba(216, 220, 230, 0.6)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(left.x, left.y); ctx.lineTo(back.x, back.y); ctx.lineTo(right.x, right.y);
+      ctx.moveTo(back.x, back.y); ctx.lineTo(apex.x, apex.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Left Incident Facet
+      ctx.beginPath();
+      ctx.moveTo(apex.x, apex.y); ctx.lineTo(left.x, left.y); ctx.lineTo(front.x, front.y);
+      ctx.closePath();
+      const lGrad = ctx.createLinearGradient(left.x, left.y, apex.x, apex.y);
+      lGrad.addColorStop(0, `rgba(76, 201, 240, ${0.42 * facetAlpha})`);
+      lGrad.addColorStop(0.55, `rgba(194, 58, 128, ${0.55 * facetAlpha})`);
+      lGrad.addColorStop(1, `rgba(232, 195, 114, ${0.75 * facetAlpha})`);
+      ctx.fillStyle = lGrad;
+      ctx.fill();
+
+      // Right Dispersion Facet
+      ctx.beginPath();
+      ctx.moveTo(apex.x, apex.y); ctx.lineTo(front.x, front.y); ctx.lineTo(right.x, right.y);
+      ctx.closePath();
+      const rGrad = ctx.createLinearGradient(front.x, front.y, right.x, right.y);
+      rGrad.addColorStop(0, `rgba(194, 58, 128, ${0.72 * facetAlpha})`);
+      rGrad.addColorStop(0.6, `rgba(157, 78, 221, ${0.62 * facetAlpha})`);
+      rGrad.addColorStop(1, `rgba(216, 220, 230, ${0.5 * facetAlpha})`);
+      ctx.fillStyle = rGrad;
+      ctx.fill();
+
+      // Front Edges
+      ctx.shadowColor = '#C23A80';
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = '#D8DCE6';
+      ctx.lineWidth = 4.5;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(left.x, left.y); ctx.lineTo(front.x, front.y); ctx.lineTo(right.x, right.y);
+      ctx.moveTo(left.x, left.y); ctx.lineTo(apex.x, apex.y);
+      ctx.moveTo(right.x, right.y); ctx.lineTo(apex.x, apex.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(front.x, front.y); ctx.lineTo(apex.x, apex.y);
+      ctx.stroke();
+
+      // Apex Starflare
+      ctx.shadowColor = '#FFFFFF';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(apex.x, apex.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      return { apex, front, left, right, back };
+    }
+
+    function drawSpectralOutput(cx, cy, prism, rayCount, fanDeg, fontSize, keywords, useRibbons) {
+      if (!keywords.length) return;
+      ctx.save();
+
+      const entry = { x: (prism.left.x + prism.apex.x) / 2, y: (prism.left.y + prism.apex.y) / 2 };
+      const exit = { x: (prism.front.x + prism.right.x) / 2 + 8, y: (prism.front.y + prism.right.y) / 2 - 22 };
+
+      // Incoming Beam
+      ctx.beginPath();
+      ctx.moveTo(cx - 390, cy - 230);
+      ctx.lineTo(entry.x, entry.y);
+      ctx.strokeStyle = '#D8DCE6';
+      ctx.lineWidth = 3.5;
+      ctx.setLineDash([8, 6]);
+      ctx.shadowColor = '#D8DCE6';
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Internal Beam
+      ctx.beginPath();
+      ctx.moveTo(entry.x, entry.y);
+      ctx.lineTo(exit.x, exit.y);
+      ctx.strokeStyle = '#C23A80';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#C23A80';
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      const palette = ['#4CC9F0', '#9D4EDD', '#C23A80', '#E8C372', '#D8DCE6'];
+      const startAngle = -10 - (fanDeg / 2);
+      const step = rayCount > 1 ? fanDeg / (rayCount - 1) : 0;
+
+      ctx.font = `700 ${fontSize}px 'Cinzel Decorative', serif`;
+
+      for (let i = 0; i < rayCount; i++) {
+        const deg = startAngle + i * step + Math.sin(animTime * 1.1 + i) * 1.8;
+        const rad = (deg * Math.PI) / 180;
+        const color = palette[i % palette.length];
+        const word = keywords[i % keywords.length];
+
+        ctx.save();
+        ctx.translate(exit.x, exit.y);
+        ctx.rotate(rad);
+
+        if (useRibbons) {
+          ctx.fillStyle = color;
+          ctx.globalAlpha = 0.24;
+          ctx.fillRect(16, -fontSize * 0.65, 340, fontSize * 1.3);
+        }
+
+        ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(16, 0);
+        ctx.lineTo(356, 0);
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.96;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(` » ${word} · ${word} »`, 24, fontSize * 0.36);
+
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawLensBezel(cx, cy, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = '#D8DCE6';
+      ctx.lineWidth = 8;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
+      ctx.strokeStyle = '#C23A80';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const rot = animTime * 0.08;
+      for (let i = 0; i < 72; i++) {
+        const a = (i * 2 * Math.PI) / 72 + rot;
+        const major = i % 6 === 0;
+        const len = major ? 13 : 6;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * (r - 14), cy + Math.sin(a) * (r - 14));
+        ctx.lineTo(cx + Math.cos(a) * (r - 14 - len), cy + Math.sin(a) * (r - 14 - len));
+        ctx.strokeStyle = major ? '#D8DCE6' : 'rgba(216, 220, 230, 0.42)';
+        ctx.lineWidth = major ? 1.8 : 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawMissionTypography(cx, cy, r, titleText, W, H) {
+      ctx.save();
+      ctx.font = "700 17px 'Cinzel Decorative', serif";
+      ctx.fillStyle = '#D8DCE6';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const chars = titleText.split('');
+      if (chars.length > 1) {
+        const arcR = r + 26;
+        const total = Math.PI * 0.78;
+        const start = -Math.PI / 2 - total / 2;
+        const step = total / (chars.length - 1);
+        chars.forEach((ch, i) => {
+          const a = start + i * step;
+          ctx.save();
+          ctx.translate(cx + Math.cos(a) * arcR, cy + Math.sin(a) * arcR);
+          ctx.rotate(a + Math.PI / 2);
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+        });
+      }
+
+      ctx.font = "700 42px 'UnifrakturCook', cursive";
+      ctx.fillStyle = '#D8DCE6';
+      ctx.shadowColor = 'rgba(194, 58, 128, 0.85)';
+      ctx.shadowBlur = 14;
+      ctx.fillText('DISCOVERY', cx, H - 72);
+
+      ctx.font = "700 11px 'Cinzel Decorative', serif";
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#4CC9F0';
+      ctx.fillText('BARUCH COLLEGE · SPRING 2027 ISS · SSEP', cx, H - 44);
+      ctx.restore();
+    }
+
+    function loop() {
+      if (isAnimating) {
+        animTime += 0.025;
+        drawMissionPatch();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    updateReadouts();
+    drawMissionPatch();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
