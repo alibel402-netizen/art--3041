@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aliou Diallo — Editorial Zine &amp; Marketing Archive | Issue No. 01</title>
+
+  <!-- Expressive Editorial & Calligraphic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;700;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --wine: #6E1426;
+      --wine-deep: #4A0B18;
+      --wine-glow: #9E263D;
+      --peach: #FCE8DC;
+      --peach-warm: #F7DFD0;
+      --cream: #FBF4E6;
+      --cream-aged: #F2E6D0;
+      --butter: #F6E6A5;
+      --dusty-rose: #D88C9A;
+      --brown: #3B2216;
+      --brown-deep: #2A170E;
+      --brown-soft: #634030;
+
+      --font-script: 'Pinyon Script', cursive;
+      --font-hand: 'Alex Brush', cursive;
+      --font-editorial: 'Playfair Display', Georgia, serif;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-roman: 'Cinzel Decorative', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --border-brown: 1.5px solid var(--brown);
+      --border-thick: 2px solid var(--brown-deep);
+      --ease-zine: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--butter);
+      color: var(--brown);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--butter);
+      color: var(--brown);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(252, 232, 220, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 88% 28%, rgba(247, 223, 208, 0.65) 0%, transparent 50%),
+        radial-gradient(circle at 22% 72%, rgba(251, 244, 230, 0.82) 0%, transparent 52%),
+        radial-gradient(circle at 82% 90%, rgba(252, 232, 220, 0.72) 0%, transparent 46%);
+    }
+
+    .parchment-grain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+      opacity: 0.48;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='parchmentFibers'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' seed='14' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.42 0 0 0 0.24  0 0.31 0 0 0.14  0 0 0.22 0 0.09  0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23parchmentFibers)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background-color: var(--wine);
+      color: var(--peach);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px dashed var(--wine);
+      outline-offset: 4px;
+    }
+
+    /* Sticky Top Navigation */
+    .zine-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 600;
+      background-color: rgba(251, 244, 230, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--border-brown);
+      padding: 10px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-roman);
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wine);
+      text-decoration: none;
+    }
+
+    .topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-links a {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      padding-bottom: 2px;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .topbar-links a:hover {
+      color: var(--wine);
+      border-bottom-color: var(--wine);
+    }
+
+    .topbar-index-pill {
+      padding: 5px 11px !important;
+      background-color: var(--peach);
+      border: var(--border-brown) !important;
+      color: var(--brown) !important;
+    }
+
+    .topbar-index-pill:hover {
+      background-color: var(--wine);
+      color: var(--peach) !important;
+    }
+
+    /* Floating Side Magazine Spine Index */
+    .floating-spine-index {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 550;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background-color: var(--peach);
+      border: var(--border-brown);
+      padding: 9px 6px;
+      box-shadow: 4px 4px 0px var(--brown-deep);
+    }
+
+    .spine-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      font-family: var(--font-roman);
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .spine-link:hover {
+      background-color: var(--peach-warm);
+      color: var(--wine);
+    }
+
+    .spine-link.is-current {
+      background-color: var(--wine);
+      color: var(--peach);
+      border-color: var(--brown-deep);
+    }
+
+    @media (max-width: 1180px) {
+      .floating-spine-index { display: none; }
+    }
+
+    /* Lace Envelope Hero */
+    .envelope-hero-section {
+      padding: 32px 24px 72px;
+      border-bottom: var(--border-brown);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .masthead-intro-banner {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .issue-kicker-stamp {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background-color: var(--peach);
+      border: var(--border-brown);
+      padding: 4px 14px;
+      margin-bottom: 6px;
+      transform: rotate(-1.1deg);
+    }
+
+    .signature-masthead {
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(4.2rem, 8.6vw, 7.2rem);
+      line-height: 0.92;
+      color: var(--wine);
+      text-shadow: 2px 2px 0px var(--peach), 4px 4px 0px rgba(59, 34, 22, 0.22);
+      margin: 4px 0;
+    }
+
+    .masthead-subline {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.04rem;
+      color: var(--brown);
+      max-width: 56ch;
+      margin: 0 auto;
+    }
+
+    .envelope-stage {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      perspective: 2000px;
+    }
+
+    .envelope-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown-soft);
+    }
+
+    .envelope-action-btn {
+      padding: 6px 14px;
+      background-color: var(--wine);
+      color: var(--peach);
+      border: var(--border-brown);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .envelope-action-btn:hover {
+      background-color: var(--peach);
+      color: var(--wine);
+    }
+
+    .lace-border-frame {
+      position: relative;
+      padding: 16px;
+      background-color: var(--cream);
+      border: var(--border-thick);
+      box-shadow: 12px 12px 0px var(--brown-deep);
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='48' height='48' fill='%23F7DFD0'/%3E%3Ccircle cx='12' cy='12' r='8' fill='%23FBF4E6' stroke='%235C3826' stroke-width='0.9'/%3E%3Ccircle cx='36' cy='12' r='8' fill='%23FBF4E6' stroke='%235C3826' stroke-width='0.9'/%3E%3Ccircle cx='12' cy='36' r='8' fill='%23FBF4E6' stroke='%235C3826' stroke-width='0.9'/%3E%3Ccircle cx='36' cy='36' r='8' fill='%23FBF4E6' stroke='%235C3826' stroke-width='0.9'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23FCE8DC' stroke='%236E1426' stroke-width='0.8' stroke-dasharray='2 2'/%3E%3C/svg%3E");
+      background-size: 36px 36px;
+    }
+
+    .wine-stationery-envelope {
+      position: relative;
+      background-color: var(--wine);
+      border: 2px solid var(--brown-deep);
+      padding: 84px 36px 44px;
+      overflow: visible;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(158, 38, 61, 0.62) 0%, transparent 54%),
+        linear-gradient(162deg, rgba(110, 20, 38, 0.97) 0%, rgba(74, 11, 24, 0.99) 100%);
+    }
+
+    .wine-top-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 166px;
+      background: linear-gradient(180deg, #7E192E 0%, #4A0B18 100%);
+      border-bottom: 2px solid var(--brown-deep);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      z-index: 6;
+      pointer-events: none;
+      transition: transform 950ms var(--ease-zine), opacity 750ms ease;
+    }
+
+    .realistic-wax-seal-wrapper {
+      position: absolute;
+      top: 108px;
+      left: 50%;
+      transform: translate(-50%, 0);
+      z-index: 8;
+      pointer-events: none;
+      transition: transform 880ms var(--ease-zine), top 880ms var(--ease-zine);
+      filter: drop-shadow(0 10px 16px rgba(42, 23, 14, 0.55));
+    }
+
+    .wine-stationery-envelope.is-open .wine-top-flap {
+      transform: rotateX(174deg);
+      opacity: 0.16;
+    }
+
+    .wine-stationery-envelope.is-open .realistic-wax-seal-wrapper {
+      top: -54px;
+      transform: translate(-50%, 0) scale(0.94) rotate(-3deg);
+    }
+
+    .ruled-peach-letter {
+      position: relative;
+      z-index: 4;
+      background-color: var(--peach);
+      border: 1.5px solid var(--brown-deep);
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 7.5px var(--brown-deep), 0 18px 36px rgba(42, 23, 14, 0.28);
+      padding: 42px 42px 38px;
+      display: grid;
+      grid-template-columns: 244px 1fr;
+      gap: 36px;
+      align-items: center;
+      background-image: repeating-linear-gradient(180deg, transparent 0px, transparent 26px, rgba(110, 20, 38, 0.12) 27px);
+    }
+
+    .clipped-portrait-card {
+      position: relative;
+      background-color: var(--cream);
+      border: var(--border-brown);
+      padding: 12px 12px 14px;
+      box-shadow: 6px 6px 0px var(--wine);
+      transform: rotate(-2.2deg);
+    }
+
+    .clipped-portrait-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      border: 1px solid var(--brown);
+    }
+
+    .portrait-overlap-script {
+      position: absolute;
+      bottom: 30px; left: -10px; right: -10px;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--peach);
+      background-color: rgba(110, 20, 38, 0.94);
+      border: 1.5px solid var(--brown-deep);
+      padding: 4px 8px;
+      transform: rotate(-2.4deg);
+      pointer-events: none;
+    }
+
+    .portrait-meta-strip {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--brown);
+    }
+
+    .letter-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .letter-title {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.6rem, 2.7vw, 2.3rem);
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--brown-deep);
+      margin-bottom: 12px;
+    }
+
+    .letter-title .script-inline {
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: 1.58em;
+      color: var(--wine);
+    }
+
+    .letter-paragraph {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .start-here-note {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--brown-deep);
+      background-color: var(--cream);
+      border-left: 3px solid var(--wine);
+      padding: 8px 12px;
+      margin: 12px 0;
+    }
+
+    .drop-cap::first-letter {
+      font-family: var(--font-roman);
+      float: left;
+      font-size: 3rem;
+      line-height: 0.82;
+      padding-top: 4px;
+      padding-right: 10px;
+      color: var(--wine);
+      font-weight: 900;
+    }
+
+    .letter-tags-row, .letter-cta-row, .spread-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .zine-tag {
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: var(--cream);
+      border: 1px solid var(--brown);
+      color: var(--brown);
+    }
+
+    .btn-wine, .btn-cream {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border: var(--border-brown);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 180ms ease;
+    }
+
+    .btn-wine { background-color: var(--wine); color: var(--peach); }
+    .btn-wine:hover { background-color: var(--cream); color: var(--wine); box-shadow: 4px 4px 0px var(--brown-deep); }
+    .btn-cream { background-color: var(--cream); color: var(--brown); }
+    .btn-cream:hover { background-color: var(--brown); color: var(--peach); box-shadow: 4px 4px 0px var(--wine); }
+
+    /* Spreads Section */
+    .zine-spreads-band {
+      background-color: var(--cream);
+      border-bottom: var(--border-brown);
+      padding: 52px 24px 86px;
+    }
+
+    .spreads-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      border-bottom: 1.5px dashed var(--brown);
+      padding-bottom: 14px;
+      margin-bottom: 42px;
+    }
+
+    .editorial-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine);
+      display: block;
+    }
+
+    .editorial-section-title {
+      font-family: var(--font-editorial);
+      font-weight: 900;
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+      color: var(--brown-deep);
+    }
+
+    .spreads-stack {
+      display: grid;
+      gap: 66px;
+    }
+
+    .zine-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--brown-deep);
+      background-color: var(--peach);
+      box-shadow: 14px 14px 0px var(--brown-deep);
+      opacity: 1;
+      transform: none;
+    }
+
+    .margin-scribble {
+      position: absolute;
+      top: -22px; left: 24px;
+      z-index: 22;
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      line-height: 1;
+      color: var(--wine);
+      background-color: var(--butter);
+      border: 1px solid var(--brown);
+      padding: 2px 12px;
+      transform: rotate(-2.2deg);
+      box-shadow: 3px 3px 0px var(--brown-deep);
+      pointer-events: none;
+    }
+
+    .page-sheet {
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-sheet-peach { background-color: var(--peach); border-right: 1px solid rgba(59, 34, 22, 0.35); }
+    .page-sheet-cream { background-color: var(--cream); }
+
+    .page-sheet-bleed {
+      padding: 0;
+      background-color: var(--wine);
+      color: var(--peach);
+      border-right: 1px solid var(--brown-deep);
+    }
+
+    .bleed-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+
+    .bleed-layer {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      min-height: 540px;
+      padding: 30px 34px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(59, 34, 22, 0.66) 0%, rgba(59, 34, 22, 0.14) 45%, rgba(59, 34, 22, 0.84) 100%);
+    }
+
+    .folio-top, .folio-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .folio-top {
+      color: var(--wine);
+      border-bottom: 1px solid rgba(59, 34, 22, 0.28);
+      padding-bottom: 7px;
+      margin-bottom: 16px;
+    }
+
+    .folio-bottom {
+      color: var(--brown-soft);
+      border-top: 1px solid rgba(59, 34, 22, 0.28);
+      padding-top: 8px;
+      margin-top: 18px;
+    }
+
+    .page-sheet-bleed .folio-top, .page-sheet-bleed .folio-bottom {
+      color: var(--peach);
+      border-color: rgba(252, 232, 220, 0.36);
+    }
+
+    .photo-overlay-headline {
+      font-family: var(--font-editorial);
+      font-weight: 900;
+      font-size: clamp(2.6rem, 4.7vw, 4.1rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      color: var(--peach);
+      text-shadow: 3px 3px 0px var(--wine), 5px 5px 0px var(--brown-deep);
+    }
+
+    .photo-overlay-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.3rem, 3.6vw, 3.2rem);
+      color: var(--butter);
+      display: inline-block;
+      transform: rotate(-2.8deg);
+      text-shadow: 2px 2px 0px var(--brown-deep);
+    }
+
+    .bleed-quote-box {
+      max-width: 39ch;
+      font-size: 0.83rem;
+      line-height: 1.54;
+      color: var(--peach);
+      background-color: rgba(59, 34, 22, 0.84);
+      border-left: 3px solid var(--butter);
+      padding: 10px 14px;
+    }
+
+    .role-receipt-line {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--brown-deep);
+      background-color: var(--cream);
+      border: 1px solid var(--brown);
+      display: inline-block;
+      padding: 4px 9px;
+      margin-bottom: 12px;
+    }
+
+    .polaroid-duo-row, .two-col-copy, .ssep-process-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 8px 0 14px;
+    }
+
+    .zine-polaroid, .process-tile, .reel-still-card {
+      background-color: var(--peach);
+      border: var(--border-brown);
+      padding: 8px;
+      box-shadow: 4px 4px 0px var(--wine);
+    }
+
+    .zine-polaroid img, .process-tile img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--brown);
+    }
+
+    .zine-polaroid figcaption, .process-tile p {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--brown);
+      padding-top: 6px;
+    }
+
+    .spread-heading {
+      font-family: var(--font-editorial);
+      font-weight: 900;
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      line-height: 1.08;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+
+    .spread-script-sub {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      color: var(--wine-glow);
+      line-height: 0.9;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .spread-copy {
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+
+    .reels-strip, .ooh-mini-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .reel-still-card img {
+      width: 100%;
+      aspect-ratio: 9 / 15;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border: 1px solid var(--brown);
+    }
+
+    .reel-still-card figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--wine);
+      padding-top: 5px;
+      text-align: center;
+    }
+
+    .ooh-mini-strip img {
+      width: 100%;
+      height: 70px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--brown);
+    }
+
+    .pdf-embed-frame {
+      width: 100%;
+      height: 410px;
+      border: 1.5px solid var(--brown);
+      background-color: var(--cream-aged);
+      display: block;
+    }
+
+    .pdf-fallback-note {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--brown-soft);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .colophon-footer {
+      background-color: var(--wine);
+      color: var(--peach);
+      padding: 40px 24px;
+    }
+
+    .footer-signoff-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--butter);
+    }
+
+    .footer-signoff-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--peach);
+      opacity: 0.88;
+      margin-top: 6px;
+    }
+
+    .footer-signoff-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-signoff-links a {
+      color: var(--peach);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--butter);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wine-top-flap, .realistic-wax-seal-wrapper { transition: none; }
+    }
+
+    @media (max-width: 980px) {
+      .ruled-peach-letter, .zine-spread { grid-template-columns: 1fr; }
+      .page-sheet-peach, .page-sheet-bleed { border-right: none; border-bottom: 1.5px dashed var(--brown); }
+    }
+
+    @media (max-width: 640px) {
+      .polaroid-duo-row, .two-col-copy, .reels-strip, .ssep-process-grid, .ooh-mini-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="parchment-grain-layer" aria-hidden="true"></div>
+
+  <aside class="floating-spine-index" aria-label="Magazine Spine Page Index">
+    <a href="#top" class="spine-link is-current">Top</a>
+    <a href="#spread-01" class="spine-link">01</a>
+    <a href="#spread-02" class="spine-link">02</a>
+    <a href="#spread-03" class="spine-link">03</a>
+    <a href="#spread-04" class="spine-link">04</a>
+  </aside>
+
+  <nav class="zine-topbar" aria-label="Primary Navigation">
+    <div class="topbar-inner">
+      <a href="#top" class="topbar-brand">Aliou Diallo &middot; Issue No. 01</a>
+      <div class="topbar-links">
+        <a href="#spread-01">01 &middot; Free People</a>
+        <a href="#spread-02">02 &middot; Social Growth</a>
+        <a href="#spread-03">03 &middot; SSEP Patch</a>
+        <a href="#spread-04">04 &middot; Tarot Magazine</a>
+        <a href="mailto:aliou.b.diallo@outlook.com">Email</a>
+        <a href="index.html" class="topbar-index-pill">Course Index &nearr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="envelope-hero-section" id="top">
+    <div class="container">
+      <div class="masthead-intro-banner">
+        <span class="issue-kicker-stamp">Personal Dispatch &amp; Indie Fashion Zine &middot; Issue No. 01 &middot; NYC</span>
+        <h1 class="signature-masthead">Aliou Diallo</h1>
+        <p class="masthead-subline">
+          Creative direction, cultural copywriting, and social storytelling&mdash;unsealed from a wine-red lace envelope onto warm parchment spreads.
+        </p>
+      </div>
+
+      <div class="envelope-stage">
+        <div class="envelope-top-bar">
+          <span>Wine-Red Lace Stationery &middot; Click to Re-seal or Unseal</span>
+          <button type="button" class="envelope-action-btn" id="envelopeToggleBtn" aria-expanded="true" aria-pressed="true">Re-seal Envelope</button>
+        </div>
+
+        <div class="lace-border-frame">
+          <div class="wine-stationery-envelope is-open" id="wineEnvelope">
+            <div class="wine-top-flap" aria-hidden="true"></div>
+            <div class="realistic-wax-seal-wrapper" aria-hidden="true">
+              <svg width="144" height="106" viewBox="0 0 154 114" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="pouredWaxGrad" cx="35%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#A62C43" />
+                    <stop offset="45%" stop-color="#6E1426" />
+                    <stop offset="88%" stop-color="#4A0B18" />
+                    <stop offset="100%" stop-color="#3B2216" />
+                  </radialGradient>
+                </defs>
+                <path d="M77 10 C92 9, 106 14, 114 24 C122 33, 125 46, 122 59 C120 71, 114 84, 103 92 C91 100, 76 103, 62 99 C49 95, 38 86, 34 73 C29 60, 31 44, 38 32 C45 20, 61 11, 77 10 Z" fill="url(#pouredWaxGrad)" stroke="#2A170E" stroke-width="2" />
+                <circle cx="77" cy="55" r="30" fill="#4A0B18" stroke="#2A170E" stroke-width="1.8" />
+                <text x="77" y="63" text-anchor="middle" font-family="Cinzel Decorative, Georgia, serif" font-size="20" font-weight="900" fill="#FCE8DC">AD</text>
+              </svg>
+            </div>
+
+            <div class="ruled-peach-letter">
+              <figure class="clipped-portrait-card">
+                <img src="selfie.jpeg" alt="Portrait of Aliou Diallo" />
+                <span class="portrait-overlap-script">your tour guide</span>
+                <figcaption class="portrait-meta-strip">
+                  <span>Aliou Diallo</span>
+                  <span>Writer &amp; Marketer</span>
+                </figcaption>
+              </figure>
+
+              <div>
+                <span class="letter-kicker">Editor&rsquo;s Note &amp; Welcome Letter</span>
+                <h2 class="letter-title">
+                  Hi, since you&rsquo;re here&mdash;let <span class="script-inline">Aliou</span> be your tour guide.
+                </h2>
+                <p class="letter-paragraph drop-cap">
+                  I&rsquo;m a writer, creative director, and marketer who builds campaigns the way independent editors put together a favorite print zine: with a distinct point of view, tactile mood, and room for real human curiosity.
+                </p>
+                <div class="start-here-note">
+                  <strong>Start here:</strong> Scroll to <strong>Spread 01</strong> for 360&deg; campaign direction (<em>Free People: Summer of Love 1969</em>), or jump to <strong>Spread 02</strong> for social growth &amp; community receipts.
+                </div>
+                <div class="letter-tags-row">
+                  <span class="zine-tag">Brand &amp; Campaign Direction</span>
+                  <span class="zine-tag">TikTok &amp; Reels Growth</span>
+                  <span class="zine-tag">Cultural Copywriting</span>
+                </div>
+                <div class="letter-cta-row">
+                  <a href="#spread-01" class="btn-wine">Turn to Spread 01 &darr;</a>
+                  <a href="mailto:aliou.b.diallo@outlook.com" class="btn-cream">Write to Aliou</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="zine-spreads-band">
+    <div class="container">
+      <div class="spreads-header-row">
+        <div>
+          <span class="editorial-kicker">Open Zine Publication</span>
+          <h2 class="editorial-section-title">Issue No. 01 &mdash; Four Curated Spreads</h2>
+        </div>
+        <span class="editorial-kicker">Pages 01&ndash;08 &middot; Parchment Edition</span>
+      </div>
+
+      <div class="spreads-stack">
+
+        <!-- SPREAD 01: FREE PEOPLE -->
+        <article class="zine-spread" id="spread-01">
+          <span class="margin-scribble">note: route 66 to chelsea hotel</span>
+
+          <div class="page-sheet page-sheet-bleed">
+            <img class="bleed-bg-photo" loading="lazy" src="ts-billboard-campaign.jpeg" alt="Free People Summer of Love 1969 Times Square Billboard" />
+            <div class="bleed-layer">
+              <div>
+                <div class="folio-top"><span>Spread 01 &middot; Campaign</span><span>Free People</span></div>
+                <h3 class="photo-overlay-headline">SUMMER<br />OF LOVE</h3>
+                <span class="photo-overlay-script">California Dreamin&rsquo; &rsquo;69</span>
+              </div>
+              <div>
+                <p class="bleed-quote-box"><strong>DARK ROMANCE WITH A RAZOR&rsquo;S EDGE:</strong> Tracing Route 66 motels to midnight Manhattan across OOH and digital placements.</p>
+                <div class="folio-bottom"><span>Route 66 to Chelsea Hotel</span><span>Page 01</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-sheet page-sheet-cream">
+            <div>
+              <div class="folio-top"><span>360&deg; Campaign Rollout</span><span>OOH &amp; Digital</span></div>
+              <span class="role-receipt-line">Role: Creative Direction &middot; 5 NYC OOH Mockups + Launch Site</span>
+              <div class="polaroid-duo-row">
+                <figure class="zine-polaroid">
+                  <img loading="lazy" src="subwy-campaign.jpeg" alt="W 4th St Subway Platform Frame" />
+                  <figcaption>01 &middot; W 4th St Subway</figcaption>
+                </figure>
+                <figure class="zine-polaroid">
+                  <img loading="lazy" src="route-66%20(1).gif" alt="Route 66 California Dreamin animated banner" />
+                  <figcaption>02 &middot; Route 66 Motion Banner</figcaption>
+                </figure>
+              </div>
+              <div class="ooh-mini-strip">
+                <img loading="lazy" src="taxi-cab-campaign.jpeg" alt="Fifth Ave Taxi Top Display" />
+                <img loading="lazy" src="bus-pole-campaign.jpeg" alt="East Village Bus Pole Wild Posting" />
+                <img loading="lazy" src="back-of-truck-campaign.jpeg" alt="Midtown Box Truck Rear Wrap" />
+              </div>
+              <div class="spread-links-row">
+                <a href="campaign-launch.html" class="btn-wine">Open Campaign Launch &nearr;</a>
+                <a href="campaign-mockups.html" class="btn-cream">All OOH Mockups &nearr;</a>
+                <a href="creative-director-pt5.html" class="btn-cream">Digital Ads &nearr;</a>
+              </div>
+            </div>
+            <div class="folio-bottom"><span>Free People Capsule</span><span>Page 02</span></div>
+          </div>
+        </article>
+
+        <!-- SPREAD 02: SOCIAL & COMMUNITY GROWTH -->
+        <article class="zine-spread" id="spread-02">
+          <span class="margin-scribble">reels + tiktok growth notes</span>
+
+          <div class="page-sheet page-sheet-peach">
+            <div>
+              <div class="folio-top"><span>Spread 02 &middot; Social &amp; Content</span><span>Organic Growth</span></div>
+              <h3 class="spread-heading">Short-Form Video &amp; Organic Growth</h3>
+              <span class="spread-script-sub">TikTok, Reels &amp; Community</span>
+              <span class="role-receipt-line">Receipt: 18.8K+ Followers &middot; 6.8K-Like Thread &middot; NYC Events</span>
+              <p class="spread-copy drop-cap">
+                Across fashion-tech social strategy and community-building projects, I designed repeatable short-form series, 2-second visual hooks, and conversational threads built to earn saves, shares, and lasting audience trust.
+              </p>
+              <div class="spread-links-row">
+                <a href="mailto:aliou.b.diallo@outlook.com?subject=Social%20Growth%20Work" class="btn-wine">Request Reels &nearr;</a>
+                <a href="prompt-builder.html" class="btn-cream">Workflow Tool &nearr;</a>
+              </div>
+            </div>
+            <div class="folio-bottom"><span>Social Growth Direction</span><span>Page 03</span></div>
+          </div>
+
+          <div class="page-sheet page-sheet-cream">
+            <div>
+              <div class="folio-top"><span>9:16 Vertical Screenshots</span><span>Social Archive</span></div>
+              <div class="reels-strip">
+                <figure class="reel-still-card">
+                  <img loading="lazy" src="cyswaps.jpg" alt="Sophia @dry.clean.only NYC clothing swap TikTok grid" />
+                  <figcaption>@dry.clean.only</figcaption>
+                </figure>
+                <figure class="reel-still-card">
+                  <img loading="lazy" src="witchy-bitchies.jpeg" alt="Witchybitchies X profile with 18.8K followers" />
+                  <figcaption>@witchybitchies</figcaption>
+                </figure>
+                <figure class="reel-still-card">
+                  <img loading="lazy" src="witchy-bitchies2.jpg" alt="Witchybitchies viral astrology thread (6.8K likes)" />
+                  <figcaption>6.8K-Like Thread</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="folio-bottom"><span>Short-Form Storytelling</span><span>Page 04</span></div>
+          </div>
+        </article>
+
+        <!-- SPREAD 03: SSEP MISSION PATCH -->
+        <article class="zine-spread" id="spread-03">
+          <span class="margin-scribble">iss spring 2027 mission patch</span>
+
+          <div class="page-sheet page-sheet-peach">
+            <div>
+              <div class="folio-top"><span>Spread 03 &middot; Symbolic Identity</span><span>Baruch College &middot; SSEP</span></div>
+              <h3 class="spread-heading">&ldquo;The Prism of Discovery&rdquo;</h3>
+              <span class="spread-script-sub">Mission Patch &amp; Generator Tool</span>
+              <span class="role-receipt-line">Role: Concept &amp; Art Direction &middot; Custom v1&ndash;v3 Patch Tool</span>
+              <p class="spread-copy">
+                Designed for the 3.5&Prime; &times; 3.5&Prime; Baruch SSEP Mission Patch Competition, this series pairs Egyptian pyramid prism geometry with retro-future orbital horizons and custom browser-based patch generators (v1&ndash;v3).
+              </p>
+              <div class="spread-links-row">
+                <a href="ssep-mission-patch-tool-3.html" class="btn-wine">Open Patch Tool v3 &nearr;</a>
+                <a href="ssep-mission-patch-tool-2.html" class="btn-cream">v2 &nearr;</a>
+                <a href="ssep-mission-patch-tool-1.html" class="btn-cream">v1 &nearr;</a>
+              </div>
+            </div>
+            <div class="folio-bottom"><span>Symbolic Brand Identity</span><span>Page 05</span></div>
+          </div>
+
+          <div class="page-sheet page-sheet-cream">
+            <div>
+              <div class="folio-top"><span>4 Mission Patch Variations</span><span>Exports</span></div>
+              <div class="ssep-process-grid">
+                <div class="process-tile">
+                  <img loading="lazy" src="ssep-patch1.png" alt="SSEP Mission Patch variation 1" />
+                  <p>01 &middot; Stitched-Border Prism</p>
+                </div>
+                <div class="process-tile">
+                  <img loading="lazy" src="ssep-patch2.png" alt="SSEP Mission Patch variation 2" />
+                  <p>02 &middot; Full-Bleed Quartz Prism</p>
+                </div>
+                <div class="process-tile">
+                  <img loading="lazy" src="ssep-patch3.png" alt="SSEP Mission Patch variation 3" />
+                  <p>03 &middot; Circular Lens Rays</p>
+                </div>
+                <div class="process-tile">
+                  <img loading="lazy" src="ssep-patch4.png" alt="SSEP Mission Patch variation 4" />
+                  <p>04 &middot; Magnifying Prism Variant</p>
+                </div>
+              </div>
+            </div>
+            <div class="folio-bottom"><span>AI-Assisted Design System</span><span>Page 06</span></div>
+          </div>
+        </article>
+
+        <!-- SPREAD 04: THE ORIGIN OF TAROT MAGAZINE (EMBEDDED PDF) -->
+        <article class="zine-spread" id="spread-04">
+          <span class="margin-scribble">print editorial feature</span>
+
+          <div class="page-sheet page-sheet-peach">
+            <div>
+              <div class="folio-top"><span>Spread 04 &middot; Print &amp; Culture</span><span>Editorial Layout</span></div>
+              <h3 class="spread-heading">The Origin of Tarot</h3>
+              <span class="spread-script-sub">Renaissance Allegory &amp; Magazine Pacing</span>
+              <span class="role-receipt-line">Format: 8&times;11 Print Editorial &middot; 3-Page Spread (PDF)</span>
+              <p class="spread-copy drop-cap">
+                Designed as an 8&times;11 editorial print spread, this 3-page magazine traces tarot from fifteenth-century Italian courtly decks to modern visual storytelling.
+              </p>
+              <div class="spread-links-row">
+                <a href="8x11_Magazine_Unit5_AliouDiallo_12_4.pdf" class="btn-wine" target="_blank" rel="noopener">Open Magazine PDF &nearr;</a>
+                <a href="#top" class="btn-cream">Back to Envelope &uarr;</a>
+              </div>
+            </div>
+            <div class="folio-bottom"><span>Print Editorial Design</span><span>Page 07</span></div>
+          </div>
+
+          <div class="page-sheet page-sheet-cream">
+            <div>
+              <div class="folio-top"><span>8&times;11 Magazine Spread</span><span>Embedded PDF</span></div>
+              <iframe class="pdf-embed-frame" src="8x11_Magazine_Unit5_AliouDiallo_12_4.pdf" title="The Origin of Tarot Magazine PDF"></iframe>
+              <p class="pdf-fallback-note">
+                Viewing on mobile? If the preview looks cropped, tap <strong>Open Magazine PDF &nearr;</strong> on the left to read the full 3-page spread.
+              </p>
+            </div>
+            <div class="folio-bottom"><span>End of Issue No. 01</span><span>Page 08</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="colophon-footer">
+    <div class="container">
+      <div class="footer-signoff-bar">
+        <div>
+          <div><strong>ALIOU DIALLO</strong> &middot; Editorial Zine &amp; Marketing Portfolio &middot; Issue No. 01</div>
+          <div class="footer-signoff-meta">New York City &middot; ART 3041 Fall 2026 Finals Cut &middot; All interactive tools linked in same repo</div>
+        </div>
+        <div class="footer-signoff-links">
+          <a href="mailto:aliou.b.diallo@outlook.com">aliou.b.diallo@outlook.com</a>
+          <a href="index.html">ART 3041 Course Index</a>
+          <a href="#top">Return to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const envelope = document.getElementById('wineEnvelope');
+      const toggleBtn = document.getElementById('envelopeToggleBtn');
+      if (envelope && toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const isOpen = envelope.classList.toggle('is-open');
+          toggleBtn.textContent = isOpen ? 'Re-seal Envelope' : 'Unseal Envelope';
+          toggleBtn.setAttribute('aria-expanded', String(isOpen));
+          toggleBtn.setAttribute('aria-pressed', String(isOpen));
+        });
+      }
+
+      // Highlight active spine tab on scroll
+      const spineLinks = Array.from(document.querySelectorAll('.spine-link'));
+      const sections = ['top', 'spread-01', 'spread-02', 'spread-03', 'spread-04']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && spineLinks.length && sections.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              spineLinks.forEach((link) => {
+                link.classList.toggle('is-current', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 });
+
+        sections.forEach(sec => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
