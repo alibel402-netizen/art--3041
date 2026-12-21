@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+# Build complete, single-file index.html preserving the gothic celestial design system
+# and including all projects plus final-marketing-portfolio.html.
+
+index_html = '''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -38,7 +41,7 @@
       position: relative;
     }
 
-    /* Fixed Canvas Starfield Engine (Positioned behind all page content) */
+    /* Fixed Canvas Starfield Engine: Positioned behind all page content */
     #starfield-canvas {
       position: fixed;
       top: 0;
@@ -49,7 +52,7 @@
       pointer-events: none;
     }
 
-    /* Full-Width Hero Banner (420px desktop, 280px mobile, 40% black overlay over hero.jpeg) */
+    /* Full-Width Hero Banner: 420px desktop, 280px mobile, 40% black overlay over hero.jpeg */
     .hero-banner {
       width: 100%;
       height: 420px;
@@ -66,7 +69,7 @@
       z-index: 2;
     }
 
-    /* Student Nameplate at Top-Left of Hero Banner (24px top & left padding) */
+    /* Student Nameplate: Positioned top-left of Hero Banner */
     .hero-nameplate {
       position: absolute;
       top: 24px;
@@ -75,7 +78,7 @@
       font-size: 4.5rem;
       color: var(--silver);
       line-height: 1;
-      text-shadow: 0 0 12px rgba(11, 9, 18, 0.85);
+      text-shadow: 0 0 12px rgba(194, 58, 128, 0.45);
     }
 
     /* Main Container: Max 1400px width with 48px vertical padding */
@@ -128,7 +131,7 @@
       margin-top: 32px;
       margin-bottom: 24px;
       color: var(--silver);
-      border-bottom: 1px solid var(--dark-pink);
+      border-bottom: 2px solid var(--dark-pink);
       padding-bottom: 8px;
     }
 
@@ -144,10 +147,10 @@
       margin-bottom: 40px;
     }
 
-    /* Grid Link Cards: 2px Dark Pink border with 200ms color-inversion hover transition */
+    /* Grid Link Cards: 2px Dark Pink border with 12px/16px padding and 200ms hover transition */
     .assignment-card {
       display: block;
-      padding: 14px 16px;
+      padding: 12px 16px;
       border: 2px solid var(--dark-pink);
       color: var(--dark-pink);
       text-decoration: none;
@@ -159,12 +162,12 @@
       transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
     }
 
-    /* Inverted hover and keyboard focus state */
+    /* Inverted hover and keyboard focus state with subtle Dark Pink glow */
     .assignment-card:hover,
     .assignment-card:focus {
       background-color: var(--dark-pink);
-      color: var(--bg-black);
-      box-shadow: 0 0 16px rgba(194, 58, 128, 0.4);
+      color: var(--silver);
+      box-shadow: 0 0 16px rgba(194, 58, 128, 0.45);
       outline: none;
     }
 
@@ -172,8 +175,8 @@
     .reading-response-box {
       border: 2px solid var(--dark-pink);
       padding: 24px;
-      background-color: rgba(11, 9, 18, 0.78);
-      box-shadow: 0 0 16px rgba(194, 58, 128, 0.18);
+      background-color: rgba(11, 9, 18, 0.82);
+      box-shadow: 0 0 16px rgba(194, 58, 128, 0.22);
       margin-top: 16px;
     }
 
@@ -195,8 +198,8 @@
       }
       .hero-nameplate {
         font-size: 3rem;
-        top: 20px;
-        left: 20px;
+        top: 24px;
+        left: 24px;
       }
       h1 {
         font-size: 3rem;
@@ -239,6 +242,7 @@
       <a class="assignment-card" href="campaign-launch.html">13 Campaign Launch Website</a>
       <a class="assignment-card" href="marketing-portfolio.html">14 Experimental: Editorial Marketing Portfolio</a>
       <a class="assignment-card" href="marketing-portfolio-progress.html">15 Editorial Marketing Portfolio (Progressed)</a>
+      <a class="assignment-card" href="final-marketing-portfolio.html">16 Final Marketing Portfolio (Editorial Zine)</a>
     </div>
 
     <!-- Section 2: Generative Tools, Sequences & Course Work -->
@@ -250,4 +254,103 @@
       <a class="assignment-card" href="poster-generator.html">07 Poster Generator</a>
       <a class="assignment-card" href="ssep-sketches.html">09a SSEP Session 1: Symbols by Hand Sketches</a>
       <a class="assignment-card" href="ssep-mission-patch-tool-1.html">09b SSEP Mission Patch Generator v1</a>
-      <a class="assignment-card" href="ssep-mission-patch-tool-2.html">09c SSEP
+      <a class="assignment-card" href="ssep-mission-patch-tool-2.html">09c SSEP Mission Patch Generator v2</a>
+      <a class="assignment-card" href="ssep-mission-patch-tool-3.html">09d SSEP Mission Patch Generator v3</a>
+      <a class="assignment-card" href="8x11_Magazine_Unit5_AliouDiallo_12_4.pdf">10b Unit 5 Magazine: The Origin of Tarot (PDF)</a>
+    </div>
+
+    <!-- Section 3: Reading Notes & Course Reflection -->
+    <h2 class="section-heading">Reading Notes</h2>
+    <div class="reading-response-box">
+      <p>
+        Across Fall 2026 in ART 3041, the strongest AI-assisted design workflows treat prompts and generators as collaborative studio instruments rather than shortcuts—pairing tactile cultural references, typographic restraint, and editorial pacing.
+      </p>
+      <p>
+        From the 1969 California Dreamin&rsquo; campaign and SSEP prism patches to the final zine portfolio, every piece is archived here for direct inspection.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    /* Drifting Starfield Engine: Multi-layer twinkling particles in Moonlight Silver & Dark Pink */
+    (function () {
+      const canvas = document.getElementById('starfield-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createStars() {
+        const count = Math.max(70, Math.min(180, Math.floor((width * height) / 11000)));
+        stars = Array.from({ length: count }, function () {
+          const depth = Math.random();
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: 1 + depth * 3,
+            speedY: 0.6 + depth * 2.2,
+            speedX: (Math.random() - 0.5) * 0.45,
+            isPink: Math.random() < 0.34,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.02 + Math.random() * 0.04
+          };
+        });
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          if (!prefersReducedMotion) {
+            s.y += s.speedY;
+            s.x += s.speedX;
+            s.phase += s.twinkleSpeed;
+            if (s.y > height + 6) {
+              s.y = -6;
+              s.x = Math.random() * width;
+            }
+            if (s.x < -6) s.x = width + 6;
+            if (s.x > width + 6) s.x = -6;
+          }
+
+          const alpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.fillStyle = s.isPink
+            ? 'rgba(194, 58, 128, ' + alpha.toFixed(3) + ')'
+            : 'rgba(216, 220, 230, ' + alpha.toFixed(3) + ')';
+          ctx.fillRect(s.x, s.y, s.size, s.size);
+        }
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(drawFrame);
+        }
+      }
+
+      resizeCanvas();
+      createStars();
+      drawFrame();
+
+      window.addEventListener('resize', function () {
+        resizeCanvas();
+        createStars();
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
+'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(index_html)
+
+print("Wrote single-file index.html successfully.")
